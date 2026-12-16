@@ -1,430 +1,238 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
-  <title>BIJI MELEDAK — Digital Playground</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a08">
+  <meta name="description" content="Biji Meledak — ruang eksperimen kreatif, teknologi, dan perjalanan belajar. Curiosity creates chaos.">
+  <title>BIJI MELEDAK® — Creative Chaos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-
 <body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-<div class="noise"></div>
-<div class="cursor-glow"></div>
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<header>
-  <nav class="nav wrap">
-    <a href="#home" class="brand">
-      <img src="assets/logo.png"
-           alt="Biji Meledak">
-    </a>
-
-    <button class="menu-toggle" id="menuToggle">☰</button>
-
-    <div class="nav-links" id="navLinks">
-      <a href="#about">Tentang</a>
-      <a href="#projects">Eksperimen</a>
-      <a href="#skills">Keahlian</a>
-      <a href="#journey">Perjalanan</a>
-    </div>
-
-    <div class="nav-actions">
-      <span class="availability">● OPEN TO IDEAS</span>
-      <button id="themeToggle" class="theme-toggle">☼</button>
-      <a href="#contact" class="nav-cta">Let's talk ↗</a>
-    </div>
-  </nav>
-</header>
-
-<main>
-
-<section class="hero wrap" id="home">
-
-  <div class="hero-copy reveal">
-    <div class="eyebrow">— DIGITAL PLAYGROUND / 001</div>
-
-    <p class="hero-kicker">HALO, DUNIA. SAYA SEDANG MEMBANGUN SESUATU.</p>
-
-    <h1 class="hero-title">
-      Curiosity<br>
-      creates <span class="gradient-text">chaos.</span>
-    </h1>
-
-    <p class="hero-description">
-      Ruang untuk mengubah rasa penasaran menjadi eksperimen.
-      Menjelajahi teknologi, merakit ide, dan belajar dengan
-      cara membuat sesuatu.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#projects" class="button primary">Jelajahi eksperimen ↗</a>
-      <a href="#about" class="button secondary">Kenali ruang ini ↓</a>
-    </div>
-
-    <div class="hero-foot">↓ SCROLL TO EXPLORE — 01 / 05</div>
-  </div>
-
-  <div class="hero-visual reveal" id="heroVisual">
-
-    <div class="visual-grid"></div>
-
-    <div class="orbit orbit-a"></div>
-    <div class="orbit orbit-b"></div>
-    <div class="orbit orbit-c"></div>
-
-    <div class="planet">
-      <span>B.</span>
-    </div>
-
-    <div class="float-chip chip-one">● IDEAS IN MOTION</div>
-    <div class="float-chip chip-two">0100110</div>
-
-    <div class="float-cross">✳</div>
-
-    <div class="visual-caption">FIG. 01 — THE CREATIVE CORE</div>
-
-  </div>
-</section>
-
-<div class="marquee">
-  <div class="marquee-track">
-    THINK DIFFERENTLY ✳ BUILD CURIOUSLY ✳
-    BREAK THE ROUTINE ✳ STAY EXPERIMENTAL ✳
-    THINK DIFFERENTLY ✳ BUILD CURIOUSLY ✳
-    BREAK THE ROUTINE ✳ STAY EXPERIMENTAL ✳
-  </div>
-</div>
-
-<section class="section wrap" id="about">
-
-  <div class="section-label">01 / THE MINDSET</div>
-
-  <div class="about-layout">
-
-    <h2 class="section-title">
-      Bukan sekadar<br>
-      melihat. <span class="muted-gradient">Mencoba.</span>
-    </h2>
-
-    <div class="about-copy">
-      <p class="lead">
-        Biji Meledak adalah laboratorium kecil
-        untuk ide-ide yang belum selesai.
-      </p>
-
-      <p>
-        Di sini, proses sama pentingnya dengan hasil.
-        Saya mengeksplorasi dunia teknologi, menguji
-        hal baru, dan mendokumentasikan setiap
-        pelajaran dari proses membangun.
-      </p>
-
-      <div class="signature">
-        <span class="signature-mark">B.</span>
-        <span>
-          <strong>Curiosity first.</strong>
-          <small>Progress over perfection.</small>
-        </span>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Biji Meledak, kembali ke atas">
+        <span class="brand-mark">B<span>.</span></span>
+        <span class="brand-word">BIJI MELEDAK<small>CREATIVE CHAOS / 001</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Manifesto</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#skills">Skill tree</a>
+        <a href="#lab">Playground</a>
+        <a href="#journey">Journey</a>
       </div>
+      <div class="nav-actions">
+        <span class="availability"><i></i> OPEN TO IDEAS</span>
+        <button id="themeToggle" class="icon-button" aria-label="Ganti tema">◐</button>
+        <a href="#contact" class="nav-cta">LET'S TALK ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> AN EXPERIMENTAL DIGITAL UNIVERSE</p>
+        <p class="hero-kicker">HALO, DUNIA. INI RUANG UNTUK MENCOBA.</p>
+        <h1 class="hero-title">Curiosity<br>creates <span class="text-outline">chaos.</span></h1>
+        <p class="hero-description">Sebuah playground untuk ide yang belum selesai. Menjelajahi teknologi, menghubungkan pengetahuan, dan mengubah rasa penasaran menjadi sesuatu yang bisa disentuh.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#skills">EXPLORE THE SKILL TREE <span>↘</span></a>
+          <a class="text-link" href="#experiments">LIHAT EKSPERIMEN ↗</a>
+        </div>
+        <div class="hero-meta"><span>INDEPENDENT DIGITAL PLAYGROUND</span><span>EST. 2026 — ALWAYS EXPERIMENTING</span></div>
+      </div>
+
+      <div class="hero-art" id="heroVisual" aria-label="Visual abstrak Biji Meledak">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero-art-grid"></div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-orbit orbit-three"></div>
+        <div class="hero-core"><span>B.</span></div>
+        <div class="hero-sticker sticker-a">IDEAS<br>IN MOTION <b>✳</b></div>
+        <div class="hero-sticker sticker-b">NO FIXED<br>FORM_001</div>
+        <div class="hero-coordinate">07° / 11° / 26°</div>
+        <div class="hero-art-caption">FIG. 001 — THE CREATIVE CORE</div>
+      </div>
+      <div class="hero-side-note">SCROLL TO DISCOVER <span>↓</span></div>
+    </section>
+
+    <div class="ticker" aria-label="Think differently, build curiously, stay experimental">
+      <div class="ticker-track"><span>THINK DIFFERENTLY ✳ BUILD CURIOUSLY ✳ BREAK THE ROUTINE ✳ STAY EXPERIMENTAL ✳ </span><span>THINK DIFFERENTLY ✳ BUILD CURIOUSLY ✳ BREAK THE ROUTINE ✳ STAY EXPERIMENTAL ✳ </span></div>
     </div>
 
-  </div>
+    <section class="section wrap manifesto" id="about">
+      <div class="section-index"><span>01</span> / THE MANIFESTO</div>
+      <div class="manifesto-grid">
+        <h2 class="display-heading">Bukan sekadar<br>melihat. <em>Mencoba.</em></h2>
+        <div class="manifesto-copy">
+          <p class="manifesto-lead">Biji Meledak adalah laboratorium kecil untuk ide-ide yang belum selesai.</p>
+          <p>Di sini, proses sama pentingnya dengan hasil. Setiap eksperimen adalah kesempatan untuk belajar, setiap kesalahan adalah petunjuk, dan setiap rasa penasaran bisa menjadi awal dari sesuatu yang baru.</p>
+          <div class="signature"><span class="signature-mark">B.</span><span><b>Curiosity first.</b><small>Progress over perfection.</small></span></div>
+        </div>
+      </div>
+      <div class="manifesto-stamp"><span>MAKE</span><span>·</span><span>TEST</span><span>·</span><span>LEARN</span><span>·</span><span>REPEAT</span></div>
+    </section>
 
-  <div class="stats-row">
-    <div>
-      <strong data-count="3">00</strong>
-      <span>AREA EKSPLORASI</span>
-    </div>
+    <section class="section experiments-section" id="experiments">
+      <div class="wrap">
+        <div class="section-index"><span>02</span> / SELECTED EXPERIMENTS</div>
+        <div class="section-heading-row">
+          <h2 class="display-heading">Things in<br><em>progress.</em></h2>
+          <p>Tempat ide diuji, dibongkar, dan dirakit kembali. Pilih eksperimen untuk membuka catatannya.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter eksperimen">
+          <button class="filter-button active" data-filter="all" aria-pressed="true">ALL / 03</button>
+          <button class="filter-button" data-filter="web" aria-pressed="false">WEB</button>
+          <button class="filter-button" data-filter="security" aria-pressed="false">SECURITY</button>
+          <button class="filter-button" data-filter="lab" aria-pressed="false">LAB NOTES</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-category="web" data-project="website" tabindex="0" role="button" aria-label="Buka detail Digital Playground">
+            <div class="project-art art-web"><div class="art-index">EXP / 001</div><div class="browser-art"><div class="browser-top"><i></i><i></i><i></i><span>creative-chaos.local</span></div><div class="browser-body"><b>hello_world<span>();</span></b><div class="art-lines"><i></i><i></i><i></i></div><div class="art-sphere"></div></div></div><span class="art-tag">WEB EXPERIMENT</span></div>
+            <div class="project-info"><div><small>01 — WEB DEVELOPMENT</small><h3>Digital Playground</h3><p>Rumah digital untuk ide, karya, dan eksperimen.</p></div><span class="project-arrow">↗</span></div>
+          </article>
+          <article class="project-card" data-category="security" data-project="security" tabindex="0" role="button" aria-label="Buka detail Security Playground">
+            <div class="project-art art-security"><div class="art-index">EXP / 002</div><div class="security-shape"><span>⌁</span></div><div class="security-ring"></div><div class="security-cross">✳</div><span class="art-tag">DEFENSIVE THINKING</span></div>
+            <div class="project-info"><div><small>02 — CYBERSECURITY</small><h3>Security Playground</h3><p>Memahami keamanan digital melalui pembelajaran yang legal dan aman.</p></div><span class="project-arrow">↗</span></div>
+          </article>
+          <article class="project-card" data-category="lab" data-project="linux" tabindex="0" role="button" aria-label="Buka detail Terminal Diaries">
+            <div class="project-art art-lab"><div class="art-index">EXP / 003</div><div class="mini-terminal"><div>~/learning-log <span>● ● ●</span></div><p>$ whoami</p><b>curious_mind</b><p>$ ls skills/</p><b>linux&nbsp; network&nbsp; web</b><p>$ <i></i></p></div><span class="art-tag">LEARNING IN PUBLIC</span></div>
+            <div class="project-info"><div><small>03 — LEARNING LOG</small><h3>Terminal Diaries</h3><p>Catatan perjalanan mengenal Linux, jaringan, dan tools.</p></div><span class="project-arrow">↗</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <div>
-      <strong>∞</strong>
-      <span>IDE YANG MUNGKIN</span>
-    </div>
+    <section class="section skill-section" id="skills">
+      <div class="wrap">
+        <div class="section-index"><span>03</span> / THE KNOWLEDGE UNIVERSE</div>
+        <div class="section-heading-row skill-heading">
+          <div><p class="micro-label">MAIN FEATURE / INTERACTIVE MAP</p><h2 class="display-heading">Learning is<br><em>non-linear.</em></h2></div>
+          <p>Pengetahuan saling terhubung. Jelajahi cabang, pilih node, dan tandai hal yang sedang kamu pelajari.</p>
+        </div>
+        <div class="skill-toolbar">
+          <label class="skill-search"><span>⌕</span><input id="skillSearch" type="search" placeholder="Cari topik... (contoh: DNS)" autocomplete="off"><kbd>/</kbd></label>
+          <div class="skill-filters" role="group" aria-label="Filter kategori skill">
+            <button class="skill-filter active" data-skill-filter="all" aria-pressed="true">ALL NODES</button>
+            <button class="skill-filter" data-skill-filter="linux" aria-pressed="false">LINUX</button>
+            <button class="skill-filter" data-skill-filter="network" aria-pressed="false">NETWORK</button>
+            <button class="skill-filter" data-skill-filter="web" aria-pressed="false">WEB</button>
+            <button class="skill-filter" data-skill-filter="security" aria-pressed="false">SECURITY</button>
+          </div>
+        </div>
+        <div class="skill-explorer">
+          <div class="skill-map-wrap">
+            <div class="map-topline"><span><i class="live-dot"></i> KNOWLEDGE MAP / LIVE</span><span id="nodeCount">16 NODES</span></div>
+            <div class="skill-map" id="skillMap" aria-label="Peta skill interaktif"></div>
+            <div class="map-legend"><span><i class="legend-dot dot-learning"></i> LEARNING</span><span><i class="legend-dot dot-exploring"></i> EXPLORING</span><span><i class="legend-dot dot-practiced"></i> PRACTICED</span></div>
+          </div>
+          <aside class="skill-detail" id="skillDetail" aria-live="polite">
+            <div class="detail-top"><span>NODE INSPECTOR</span><span id="detailId">00 / ROOT</span></div>
+            <div class="detail-orb" id="detailOrb">✳</div>
+            <p class="detail-category" id="detailCategory">WELCOME TO THE MAP</p>
+            <h3 id="detailTitle">Choose a node.</h3>
+            <p class="detail-description" id="detailDescription">Pilih salah satu node di peta untuk melihat ringkasan topik, kaitannya dengan cabang lain, dan status pembelajarannya.</p>
+            <div class="detail-tags" id="detailTags"><span>EXPLORE</span><span>CONNECT</span></div>
+            <div class="detail-status"><label for="statusSelect">MY LEARNING STATUS</label><select id="statusSelect" disabled><option value="learning">Learning</option><option value="exploring">Exploring</option><option value="practiced">Practiced</option></select></div>
+            <p class="detail-note">Status tersimpan di browser ini saja.</p>
+          </aside>
+        </div>
+        <div class="skill-footer"><span>KNOWLEDGE IS A NETWORK, NOT A CHECKLIST.</span><button id="resetProgress" class="reset-button">RESET LOCAL PROGRESS ↺</button></div>
+      </div>
+    </section>
 
-    <div>
-      <strong data-count="24">00</strong>
-      <span>JAM PENUH RASA INGIN TAHU</span>
-    </div>
-  </div>
-
-</section>
-
-<section class="projects-section section" id="projects">
-
-  <div class="wrap">
-
-    <div class="section-label">02 / SELECTED EXPERIMENTS</div>
-
-    <div class="projects-heading">
-      <h2 class="section-title">
-        Things in<br>
-        <span class="gradient-text">progress.</span>
-      </h2>
-
-      <p>
-        Setiap proyek adalah kesempatan untuk memahami
-        sesuatu lebih dalam. Pilih kategori dan buka detailnya.
-      </p>
-    </div>
-
-    <div class="filter-bar">
-      <button class="filter-button active" data-filter="all">Semua</button>
-      <button class="filter-button" data-filter="web">Web</button>
-      <button class="filter-button" data-filter="security">Cybersecurity</button>
-      <button class="filter-button" data-filter="lab">Lab & Notes</button>
-    </div>
-
-    <div class="project-grid">
-
-      <article class="project-card" data-category="web" data-project="website" tabindex="0">
-        <div class="project-art art-web">
-          <div class="art-window">
-            <div class="window-bar">● ● ●</div>
-            <div class="window-content">
-              <b>hello_world();</b>
-              <div class="window-lines">
-                <i></i><i></i><i></i>
-              </div>
-              <div class="window-orb"></div>
+    <section class="section playground-section" id="lab">
+      <div class="wrap">
+        <div class="section-index"><span>04</span> / THE PLAYGROUND</div>
+        <div class="section-heading-row"><h2 class="display-heading">Touch the<br><em>unknown.</em></h2><p>Bukan cuma dilihat. Coba langsung beberapa eksperimen kecil yang berjalan di browser.</p></div>
+        <div class="playground-grid">
+          <article class="lab-card chaos-card">
+            <div class="lab-card-head"><div><small>LAB / 001</small><h3>Chaos Engine</h3></div><span class="lab-icon">✳</span></div>
+            <p>Klik, sentuh, atau gerakkan pointer di kanvas untuk mengubah medan partikel.</p>
+            <canvas id="chaosCanvas" aria-label="Kanvas partikel interaktif"></canvas>
+            <div class="lab-controls"><button id="chaosBurst" class="small-button">MAKE SOME CHAOS ↗</button><button id="chaosClear" class="small-button quiet">RESET</button></div>
+          </article>
+          <article class="lab-card terminal-card">
+            <div class="lab-card-head"><div><small>LAB / 002</small><h3>Terminal Playground</h3></div><span class="lab-icon">⌘</span></div>
+            <p>Terminal simulasi untuk menjelajahi informasi di dalam playground ini.</p>
+            <div class="terminal-window">
+              <div class="terminal-title"><span>● ● ●</span> visitor@biji-playground</div>
+              <div class="terminal-output" id="terminalOutput" aria-live="polite"><p>BIJI MELEDAK TERMINAL v1.0</p><p>Ketik <b>help</b> untuk melihat perintah.</p></div>
+              <form id="terminalForm" class="terminal-form"><label for="terminalInput">$</label><input id="terminalInput" type="text" placeholder="ketik perintah..." autocomplete="off" spellcheck="false"><button aria-label="Jalankan perintah">↵</button></form>
             </div>
-          </div>
-          <span class="art-number">01 / WEB</span>
+            <div class="terminal-hint">SIMULATED ENVIRONMENT · NO SYSTEM ACCESS</div>
+          </article>
+          <article class="lab-card challenge-card">
+            <div class="lab-card-head"><div><small>LAB / 003</small><h3>Quick Challenge</h3></div><span class="lab-icon">◇</span></div>
+            <p>Satu pertanyaan singkat untuk menguji konsep dasar teknologi.</p>
+            <div class="challenge-content" id="challengeContent">
+              <span class="challenge-count">CHALLENGE 01 / 03</span>
+              <h4 id="challengeQuestion">Apa fungsi DNS pada jaringan?</h4>
+              <div class="challenge-options" id="challengeOptions">
+                <button data-answer="0">Mengenkripsi seluruh trafik</button>
+                <button data-answer="1">Menerjemahkan nama domain ke alamat IP</button>
+                <button data-answer="2">Menyimpan file website</button>
+              </div>
+              <p class="challenge-feedback" id="challengeFeedback" aria-live="polite"></p>
+              <button id="nextChallenge" class="small-button" hidden>NEXT QUESTION ↗</button>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="project-info">
-          <small>WEB DEVELOPMENT</small>
-          <h3>Digital Playground</h3>
-          <p>Rumah digital untuk ide, karya, dan eksperimen.</p>
-          <span class="project-link">EXPLORE PROJECT ↗</span>
+    <section class="section journey-section" id="journey">
+      <div class="wrap">
+        <div class="section-index"><span>05</span> / THE JOURNEY</div>
+        <div class="section-heading-row"><h2 class="display-heading">Small steps.<br><em>Real growth.</em></h2><p>Perjalanan bukan garis lurus. Ini catatan fase belajar, percobaan, dan hal-hal yang ingin dibangun berikutnya.</p></div>
+        <div class="timeline">
+          <button class="timeline-item active" aria-expanded="true"><span>01</span><b>Foundations</b><small>PHASE 01　−</small></button>
+          <div class="timeline-detail open"><p>Memahami fondasi Linux, sistem operasi, terminal, filesystem, permission, dan konsep jaringan komputer.</p><span>LINUX · CLI · NETWORK BASICS</span></div>
+          <button class="timeline-item" aria-expanded="false"><span>02</span><b>Exploration</b><small>PHASE 02　＋</small></button>
+          <div class="timeline-detail"><p>Mengeksplorasi Wireshark, dasar web development, dan prinsip keamanan digital melalui latihan di lingkungan yang diizinkan.</p><span>WIRESHARK · HTML · CSS · SECURITY</span></div>
+          <button class="timeline-item" aria-expanded="false"><span>03</span><b>Building</b><small>PHASE 03　＋</small></button>
+          <div class="timeline-detail"><p>Membangun proyek kecil, menulis dokumentasi, mengevaluasi hasil, dan membagikan proses belajar.</p><span>PROJECTS · DOCUMENTATION · ITERATION</span></div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="project-card" data-category="security" data-project="security" tabindex="0">
-        <div class="project-art art-security">
-          <div class="shield">⌁</div>
-          <div class="security-ring"></div>
-          <span class="art-number">02 / SECURITY</span>
-        </div>
+    <section class="contact-section" id="contact">
+      <div class="contact-orbit" aria-hidden="true"></div>
+      <div class="wrap contact-content">
+        <div class="section-index"><span>06</span> / YOUR TURN</div>
+        <p class="contact-kicker">HAVE A GOOD IDEA?</p>
+        <h2>Let's make<br><em>something happen.</em></h2>
+        <p>Ide bagus bisa datang dari percakapan sederhana. Punya gagasan, pertanyaan, atau ingin berkolaborasi?</p>
+        <a class="button button-primary" href="#home">BACK TO THE PLAYGROUND <span>↗</span></a>
+        <small class="contact-note">EMAIL CONTACT WILL BE ADDED WHEN THE ADDRESS IS READY.</small>
+      </div>
+    </section>
+  </main>
 
-        <div class="project-info">
-          <small>CYBERSECURITY</small>
-          <h3>Security Playground</h3>
-          <p>Belajar konsep keamanan digital secara legal dan aman.</p>
-          <span class="project-link">EXPLORE PROJECT ↗</span>
-        </div>
-      </article>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a class="footer-brand" href="#home">B<span>.</span> BIJI MELEDAK</a><span>BUILT WITH CURIOSITY © <span id="year"></span></span><a href="#home">BACK TO TOP ↑</a></div>
+  </footer>
 
-      <article class="project-card" data-category="lab" data-project="linux" tabindex="0">
-        <div class="project-art art-lab">
-          <div class="terminal">
-            <div class="terminal-head">~/learning-log</div>
-            <p>$ whoami</p>
-            <strong>curious_mind</strong>
-            <p>$ ls skills/</p>
-            <strong>linux network web</strong>
-            <p>$ <span class="typing-cursor"></span></p>
-          </div>
-          <span class="art-number">03 / LAB</span>
-        </div>
-
-        <div class="project-info">
-          <small>LEARNING LOG</small>
-          <h3>Terminal Diaries</h3>
-          <p>Catatan perjalanan mengenal Linux, jaringan, dan tools.</p>
-          <span class="project-link">EXPLORE PROJECT ↗</span>
-        </div>
-      </article>
-
-    </div>
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <button class="modal-backdrop" id="modalBackdrop" aria-label="Tutup detail proyek"></button>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+      <small id="modalCategory"></small><h2 id="modalTitle">Project title</h2><p id="modalDescription"></p><div class="modal-tags" id="modalTags"></div>
+    </section>
   </div>
-</section>
-
-<section class="section wrap" id="skills">
-
-  <div class="section-label">03 / CURRENT TOOLKIT</div>
-
-  <div class="skills-layout">
-
-    <div class="skills-intro">
-      <h2 class="section-title">
-        Learning<br>
-        by <span class="gradient-text">doing.</span>
-      </h2>
-
-      <p>
-        Keahlian bukan daftar untuk dipamerkan.
-        Ini peta hal-hal yang sedang dipelajari
-        dan terus dikembangkan.
-      </p>
-
-      <small>[ KNOWLEDGE BASE — UPDATING ]</small>
-    </div>
-
-    <div class="skill-list">
-
-      <div class="skill-item">
-        <div>
-          <strong>01 — Linux Fundamentals</strong>
-          <small>COMMAND LINE · SYSTEM</small>
-        </div>
-        <div class="skill-track"><i style="--level:68%"></i></div>
-      </div>
-
-      <div class="skill-item">
-        <div>
-          <strong>02 — Networking</strong>
-          <small>TCP/IP · WIRESHARK</small>
-        </div>
-        <div class="skill-track"><i style="--level:52%"></i></div>
-      </div>
-
-      <div class="skill-item">
-        <div>
-          <strong>03 — Web Development</strong>
-          <small>HTML · CSS · JAVASCRIPT</small>
-        </div>
-        <div class="skill-track"><i style="--level:61%"></i></div>
-      </div>
-
-      <div class="skill-item">
-        <div>
-          <strong>04 — Cybersecurity</strong>
-          <small>FOUNDATIONS · ETHICS</small>
-        </div>
-        <div class="skill-track"><i style="--level:38%"></i></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section class="journey-section section" id="journey">
-
-  <div class="wrap">
-
-    <div class="section-label">04 / THE JOURNEY</div>
-
-    <div class="journey-heading">
-      <h2 class="section-title">
-        Small steps.<br>
-        <span class="gradient-text">Real growth.</span>
-      </h2>
-
-      <p>
-        Catatan perjalanan yang terus bergerak.
-        Klik setiap fase untuk melihat fokus pembelajarannya.
-      </p>
-    </div>
-
-    <div class="timeline">
-
-      <button class="timeline-item active">
-        <span>01</span>
-        <strong>Foundations</strong>
-        <small>PHASE 01　＋</small>
-      </button>
-
-      <div class="timeline-detail open">
-        <p>
-          Mulai dari dasar Linux, sistem operasi, terminal,
-          file system, permission, dan konsep jaringan komputer.
-        </p>
-        <span>LINUX · CLI · NETWORK BASICS</span>
-      </div>
-
-      <button class="timeline-item">
-        <span>02</span>
-        <strong>Exploration</strong>
-        <small>PHASE 02　＋</small>
-      </button>
-
-      <div class="timeline-detail">
-        <p>
-          Mengeksplorasi Wireshark, dasar web development,
-          dan prinsip cybersecurity dengan latihan di
-          lingkungan yang diizinkan.
-        </p>
-        <span>WIRESHARK · HTML · CSS · CYBERSECURITY</span>
-      </div>
-
-      <button class="timeline-item">
-        <span>03</span>
-        <strong>Building</strong>
-        <small>PHASE 03　＋</small>
-      </button>
-
-      <div class="timeline-detail">
-        <p>
-          Membangun proyek kecil, menulis dokumentasi,
-          mengevaluasi hasil, dan membagikan proses belajar.
-        </p>
-        <span>PROJECTS · DOCUMENTATION · ITERATION</span>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<section class="contact-section" id="contact">
-
-  <div class="contact-content wrap">
-
-    <div class="section-label">05 / YOUR TURN</div>
-
-    <p>HAVE A GOOD IDEA?</p>
-
-    <h2>
-      Let's make<br>
-      <span class="gradient-text">something happen.</span>
-    </h2>
-
-    <p>
-      Ide bagus bisa datang dari percakapan sederhana.
-      Punya gagasan, pertanyaan, atau ingin berkolaborasi?
-    </p>
-
-    <a href="mailto:hello@example.com" class="button primary">
-      Mulai percakapan ↗
-    </a>
-
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap footer-inner">
-    <a href="#home" class="brand">B. BIJI MELEDAK</a>
-    <span>BUILT WITH CURIOSITY © <span id="year"></span></span>
-    <a href="#home">BACK TO TOP ↑</a>
-  </div>
-</footer>
-
-<!-- PROJECT MODAL -->
-<div class="modal" id="projectModal">
-  <div class="modal-backdrop"></div>
-
-  <div class="modal-panel">
-    <button class="modal-close" id="modalClose">×</button>
-
-    <small id="modalCategory"></small>
-    <h2 id="modalTitle">Project title</h2>
-    <p id="modalDescription"></p>
-
-    <div id="modalTags" class="modal-tags"></div>
-  </div>
-</div>
-
-<button class="back-top" id="backTop">↑</button>
-
+  <button class="back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
