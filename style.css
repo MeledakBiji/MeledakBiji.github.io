@@ -1105,8 +1105,8 @@ footer {
   .reveal { opacity:1; transform:none; }
 }
 .brand img {
-  width: 55px;
-  height: 55px;
+  width: 5px;
+  height: 5px;
   object-fit: contain;
   display: block;
 }
