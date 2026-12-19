@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<BaseLayout title="Journey — BIJI MELEDAK®">
+  <SiteHeader />
+  <main class="page">
+    <p class="eyebrow">FIELD NOTES / THE PROCESS SO FAR</p>
+    <h1>Progress is<br /><span>a practice.</span></h1>
+    <p class="intro">A living log of what is being explored, built, and learned. Not a highlight reel — a record of the process.</p>
+    <div class="timeline">
+      <article class="entry">
+        <div class="entry-date">01 / FOUNDATION</div>
+        <div class="entry-body"><span class="status">COMPLETED — SOURCE REVIEW</span><h2>Understand the original</h2><p>Reviewed the existing BIJI MELEDAK website and mapped its visual identity, interactions, and technical structure before beginning the rebuild.</p><ul><li>Audited the existing pages and assets</li><li>Identified features worth preserving</li><li>Planned a separate V2 development branch</li></ul></div>
+      </article>
+      <article class="entry">
+        <div class="entry-date">02 / STRUCTURE</div>
+        <div class="entry-body"><span class="status">IN PROGRESS — V2 FOUNDATION</span><h2>Build the new home</h2><p>Created the Astro foundation and started shaping the new portfolio experience while keeping the original production branch untouched.</p><ul><li>Created the V2 foundation branch</li><li>Built the Home, About, and Projects pages</li><li>Connected the main navigation</li></ul></div>
+      </article>
+      <article class="entry">
+        <div class="entry-date">03 / INTERACTION</div>
+        <div class="entry-body"><span class="status planned">NEXT — CREATIVE SYSTEMS</span><h2>Make learning visible</h2><p>Develop the Skill Tree and Journey as useful parts of the site, not just decorative sections.</p><ul><li>Interactive skill categories and search</li><li>Clear learning topics and progression</li><li>Document milestones as they happen</li></ul></div>
+      </article>
+      <article class="entry">
+        <div class="entry-date">04 / RELEASE</div>
+        <div class="entry-body"><span class="status planned">PLANNED — QUALITY & PREVIEW</span><h2>Test before launch</h2><p>Check build output, responsive behavior, accessibility, and performance before deciding whether V2 is ready to publish.</p><ul><li>Build and fix issues</li><li>Review desktop, tablet, and mobile</li><li>Prepare a preview for review</li></ul></div>
+      </article>
+    </div>
+    <div class="closing"><span class="eyebrow">THE RULE</span><p>Document honestly.<br /><span>Improve continuously.</span></p></div>
+  </main>
+</BaseLayout>
+<style>
+.page{padding:5rem 0 7rem}.eyebrow,.entry-date,.status{font:600 .66rem var(--font-mono);letter-spacing:.1em;color:var(--acid)}h1{font-size:clamp(4.5rem,12vw,10rem);line-height:.8;letter-spacing:-.1em;margin:3rem 0 2rem}h1 span{color:var(--acid)}.intro{max-width:35rem;color:var(--muted);font-size:1.1rem;line-height:1.8;margin-bottom:6rem}.timeline{border-top:1px solid var(--line)}.entry{display:grid;grid-template-columns:.7fr 1.3fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--line)}.entry-date{color:var(--muted)}.entry-body{max-width:42rem}.status{font-size:.58rem}.status.planned{color:var(--blue)}.entry h2{font-size:clamp(1.8rem,4vw,3.5rem);letter-spacing:-.06em;margin:.8rem 0}.entry p,.entry li{color:var(--muted);line-height:1.8}.entry ul{padding-left:1.2rem}.closing{margin:7rem 0 0;padding:2rem;border:1px solid var(--line);background:var(--surface)}.closing p{font-size:clamp(2.5rem,7vw,6rem);font-weight:900;letter-spacing:-.08em;line-height:.9;margin:2rem 0 0}.closing p span{color:var(--acid)}@media(max-width:650px){.page{padding:4rem 0 5rem}.intro{margin-bottom:4rem}.entry{grid-template-columns:1fr;gap:1rem;padding:2rem 0}.closing{margin-top:5rem;padding:1.3rem}}
+</style>
