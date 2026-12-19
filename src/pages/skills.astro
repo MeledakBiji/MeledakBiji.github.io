@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<BaseLayout title="Skill Tree — BIJI MELEDAK®">
+  <SiteHeader />
+  <main class="page">
+    <p class="eyebrow">THE LEARNING MAP / INTERACTIVE SYSTEM</p>
+    <div class="heading"><h1>Grow your<br /><span>curiosity.</span></h1><p>Skills are not a straight line. Explore the branches, open a node, and see what each learning path contains.</p></div>
+    <div class="toolbar">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="skill-search" type="search" placeholder="Search a skill..." aria-label="Search skills" /></label>
+      <div class="filters" role="group" aria-label="Filter skill category">
+        <button class="filter active" data-filter="all" aria-pressed="true">ALL</button>
+        <button class="filter" data-filter="linux" aria-pressed="false">LINUX</button>
+        <button class="filter" data-filter="network" aria-pressed="false">NETWORK</button>
+        <button class="filter" data-filter="security" aria-pressed="false">SECURITY</button>
+      </div>
+    </div>
+    <div class="tree-layout">
+      <section class="tree" aria-label="Skill tree">
+        <div class="branch">
+          <div class="branch-label">01 / FOUNDATIONS</div>
+          <div class="nodes">
+            <button class="node active" data-category="linux" data-title="Linux Fundamentals" data-level="Foundation" data-description="Understand the Linux environment, navigate directories, inspect files, and work confidently in a dedicated practice folder." data-topics="Terminal basics · Filesystem · Commands · Safe lab habits"><span class="node-icon">⌘</span><strong>Linux Fundamentals</strong><small>FOUNDATION</small></button>
+            <span class="connector"></span>
+            <button class="node" data-category="network" data-title="Networking Basics" data-level="Foundation" data-description="Learn how devices communicate, how addresses and ports work, and how to read basic network information." data-topics="IP addresses · Ports · DNS · TCP/IP"><span class="node-icon">⌁</span><strong>Networking Basics</strong><small>FOUNDATION</small></button>
+            <span class="connector"></span>
+            <button class="node" data-category="security" data-title="Security Principles" data-level="Foundation" data-description="Build a security mindset around confidentiality, integrity, availability, least privilege, and responsible practice." data-topics="CIA triad · Least privilege · Threat awareness · Ethics"><span class="node-icon">◇</span><strong>Security Principles</strong><small>FOUNDATION</small></button>
+          </div>
+        </div>
+        <div class="branch branch-next">
+          <div class="branch-label">02 / BUILDING BLOCKS</div>
+          <div class="nodes">
+            <button class="node" data-category="linux" data-title="Users & Permissions" data-level="Core" data-description="Explore users, groups, file permissions, and why accounts should receive only the access they need." data-topics="Users · Groups · chmod · Ownership"><span class="node-icon">♙</span><strong>Users &amp; Permissions</strong><small>CORE</small></button>
+            <span class="connector"></span>
+            <button class="node" data-category="network" data-title="Packet Analysis" data-level="Core" data-description="Practice observing sample or authorized traffic and identifying common protocol fields with a packet analyzer." data-topics="Wireshark · Packet fields · Protocols · Filters"><span class="node-icon">▤</span><strong>Packet Analysis</strong><small>CORE</small></button>
+            <span class="connector"></span>
+            <button class="node" data-category="security" data-title="Defensive Monitoring" data-level="Core" data-description="Learn how logs and basic monitoring help spot unusual activity in systems you own or are authorized to assess." data-topics="System logs · Indicators · Monitoring · Documentation"><span class="node-icon">◉</span><strong>Defensive Monitoring</strong><small>CORE</small></button>
+          </div>
+        </div>
+        <div class="branch branch-next">
+          <div class="branch-label">03 / SPECIALIZATION</div>
+          <div class="nodes">
+            <button class="node" data-category="linux" data-title="Linux Administration" data-level="Developing" data-description="Build reliable administration habits: services, updates, backups, and system maintenance in a safe lab." data-topics="Services · Updates · Backups · Maintenance"><span class="node-icon">⌂</span><strong>Linux Administration</strong><small>DEVELOPING</small></button>
+            <span class="connector"></span>
+            <button class="node" data-category="network" data-title="Network Defense" data-level="Developing" data-description="Understand defensive network controls and how to document and investigate issues in authorized environments." data-topics="Firewalls · Segmentation · Secure configuration · Incident notes"><span class="node-icon">⌬</span><strong>Network Defense</strong><small>DEVELOPING</small></button>
+            <span class="connector"></span>
+            <button class="node" data-category="security" data-title="Security Projects" data-level="Developing" data-description="Bring the foundations together through small defensive projects, clear documentation, and review." data-topics="Threat modeling · Hardening · Reports · Reflection"><span class="node-icon">✳</span><strong>Security Projects</strong><small>DEVELOPING</small></button>
+          </div>
+        </div>
+      </section>
+      <aside class="detail" aria-live="polite" aria-labelledby="detail-title">
+        <span class="detail-label">SELECTED NODE / <span id="detail-level">FOUNDATION</span></span>
+        <div class="detail-symbol" id="detail-symbol">⌘</div>
+        <h2 id="detail-title">Linux Fundamentals</h2>
+        <p id="detail-description">Understand the Linux environment, navigate directories, inspect files, and work confidently in a dedicated practice folder.</p>
+        <div class="detail-topics"><span>LEARNING CONTENT</span><p id="detail-topics">Terminal basics · Filesystem · Commands · Safe lab habits</p></div>
+        <p class="detail-hint">Select another node to explore its learning path.</p>
+      </aside>
+    </div>
+    <p class="disclaimer">A ROADMAP, NOT A CERTIFICATION TRACK. STATUS AND PROGRESS WILL BE UPDATED AS EACH TOPIC IS STUDIED.</p>
+  </main>
+</BaseLayout>
+<script>
+  const nodes = [...document.querySelectorAll<HTMLButtonElement>('.node')];
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+  const search = document.querySelector<HTMLInputElement>('#skill-search');
+  const detail = {
+    title: document.querySelector<HTMLElement>('#detail-title'),
+    level: document.querySelector<HTMLElement>('#detail-level'),
+    description: document.querySelector<HTMLElement>('#detail-description'),
+    topics: document.querySelector<HTMLElement>('#detail-topics'),
+    symbol: document.querySelector<HTMLElement>('#detail-symbol')
+  };
+  let category = 'all';
+  function selectNode(node: HTMLButtonElement) {
+    nodes.forEach(item => item.classList.toggle('active', item === node));
+    detail.title!.textContent = node.dataset.title ?? '';
+    detail.level!.textContent = node.dataset.level?.toUpperCase() ?? '';
+    detail.description!.textContent = node.dataset.description ?? '';
+    detail.topics!.textContent = node.dataset.topics ?? '';
+    detail.symbol!.textContent = node.querySelector('.node-icon')?.textContent ?? '✳';
+  }
+  function applyFilters() {
+    const term = (search?.value ?? '').trim().toLowerCase();
+    let firstVisible: HTMLButtonElement | undefined;
+    nodes.forEach(node => {
+      const matchesCategory = category === 'all' || node.dataset.category === category;
+      const matchesSearch = !term || (node.textContent ?? '').toLowerCase().includes(term) || (node.dataset.topics ?? '').toLowerCase().includes(term);
+      const visible = matchesCategory && matchesSearch;
+      node.hidden = !visible;
+      if (visible && !firstVisible) firstVisible = node;
+    });
+    if (firstVisible && !firstVisible.classList.contains('active')) selectNode(firstVisible);
+    if (!firstVisible) {
+      detail.title!.textContent = 'No matching node';
+      detail.level!.textContent = '0 RESULTS';
+      detail.description!.textContent = 'Try another keyword or choose a different category.';
+      detail.topics!.textContent = 'Your search can match skill names and learning topics.';
+      detail.symbol!.textContent = '⌕';
+      nodes.forEach(node => node.classList.remove('active'));
+    }
+  }
+  nodes.forEach(node => node.addEventListener('click', () => selectNode(node)));
+  filters.forEach(button => button.addEventListener('click', () => {
+    category = button.dataset.filter ?? 'all';
+    filters.forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    applyFilters();
+  }));
+  search?.addEventListener('input', applyFilters);
+</script>
+<style>
+.page{padding:5rem 0 7rem}.eyebrow,.branch-label,.detail-label,.detail-topics span,.disclaimer{font:600 .66rem var(--font-mono);letter-spacing:.11em;color:var(--acid)}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin:3rem 0 4rem}.heading h1{font-size:clamp(4.5rem,12vw,10rem);line-height:.8;letter-spacing:-.1em;margin:0}.heading h1 span{color:var(--acid)}.heading>p{max-width:23rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.toolbar{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.search{display:flex;gap:.6rem;align-items:center;color:var(--acid)}.search input{background:transparent;border:0;color:var(--text);font: .8rem var(--font-mono);outline:none;width:12rem}.filters{display:flex;gap:.5rem;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:.55rem .8rem;font:600 .6rem var(--font-mono);letter-spacing:.08em;cursor:pointer}.filter.active,.filter:hover{border-color:var(--acid);color:var(--acid)}.tree-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:2rem;margin:3rem 0}.tree{min-width:0}.branch{border:1px solid var(--line);padding:1.2rem;margin-bottom:1rem;background:rgba(255,255,255,.015)}.branch-label{color:var(--muted);margin-bottom:1rem}.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:stretch}.node{min-height:9rem;text-align:left;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;cursor:pointer;transition:border-color .2s,transform .2s}.node:hover{transform:translateY(-3px);border-color:var(--acid)}.node.active{border-color:var(--acid);background:rgba(197,255,74,.08)}.node[hidden]{display:none}.node-icon{color:var(--acid);font-size:1.4rem}.node strong{font-size:.85rem;line-height:1.2}.node small{font: .55rem var(--font-mono);color:var(--muted);letter-spacing:.08em}.connector{display:none}.detail{position:sticky;top:1rem;align-self:start;border:1px solid var(--acid);padding:1.5rem;background:var(--surface);min-height:25rem}.detail-label{color:var(--muted);font-size:.58rem}.detail-symbol{font-size:4rem;color:var(--acid);margin:2rem 0 1rem}.detail h2{font-size:2rem;letter-spacing:-.06em;line-height:1;margin:.5rem 0 1rem}.detail>p{color:var(--muted);line-height:1.7;font-size:.9rem}.detail-topics{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.detail-topics span{font-size:.56rem}.detail-topics p{font-size:.8rem;line-height:1.6}.detail .detail-hint{font-size:.68rem;font-style:italic;margin-top:2rem}.disclaimer{color:var(--muted);font-size:.58rem;line-height:1.8;margin-top:3rem}@media(max-width:850px){.tree-layout{grid-template-columns:1fr}.detail{position:static;min-height:0}.heading{display:block}.heading>p{margin-top:2rem}}@media(max-width:560px){.page{padding:4rem 0 5rem}.toolbar{align-items:flex-start;flex-direction:column}.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.node{min-height:8rem}.filters{gap:.35rem}.filter{padding:.5rem .6rem;font-size:.55rem}.branch{padding:.8rem}.detail{padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
