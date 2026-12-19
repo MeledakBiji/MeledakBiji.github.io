@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<BaseLayout title="Arcade — BIJI MELEDAK®">
+  <SiteHeader />
+  <main class="page">
+    <p class="eyebrow">SIDE QUESTS / MINI GAME COLLECTION</p>
+    <div class="heading"><h1>PLAY<br /><span>MODE.</span></h1><p>Three small challenges. No downloads, no accounts, just a little friendly competition with yourself.</p></div>
+    <div class="arcade-stats">
+      <div><span>GAMES</span><strong>03</strong></div>
+      <div><span>BEST REACTION</span><strong id="best-reaction">—</strong></div>
+      <div><span>MEMORY RECORD</span><strong id="memory-record">—</strong></div>
+    </div>
+
+    <section class="game-card reaction" aria-labelledby="reaction-title">
+      <div class="game-head"><span>01 / REFLEX TEST</span><span class="game-tag">SPEED</span></div>
+      <h2 id="reaction-title">DON'T BLINK.</h2>
+      <p class="game-description">Wait for the panel to turn lime, then click as quickly as you can. Clicking too early resets the round.</p>
+      <button class="reaction-stage waiting" id="reaction-stage" type="button">
+        <span class="stage-symbol" id="reaction-symbol">✳</span>
+        <strong id="reaction-message">PRESS TO START</strong>
+        <small id="reaction-sub">A RANDOM WAIT. STAY READY.</small>
+      </button>
+      <div class="game-foot"><span id="reaction-result" aria-live="polite">PERSONAL BEST: —</span><button class="text-button" id="reaction-reset" type="button">RESET ↻</button></div>
+    </section>
+
+    <section class="game-card memory" aria-labelledby="memory-title">
+      <div class="game-head"><span>02 / PATTERN MEMORY</span><span class="game-tag">FOCUS</span></div>
+      <h2 id="memory-title">FLIP THE SCRIPT.</h2>
+      <p class="game-description">Find all matching pairs. Fewer moves are better. The board reshuffles every new round.</p>
+      <div class="memory-status"><span id="memory-moves">MOVES: 0</span><span id="memory-pairs">PAIRS: 0 / 6</span></div>
+      <div class="memory-grid" id="memory-grid" aria-label="Memory matching game"></div>
+      <div class="game-foot"><span id="memory-message" aria-live="polite">Find the six matching pairs.</span><button class="text-button" id="memory-new" type="button">NEW ROUND ↻</button></div>
+    </section>
+
+    <section class="game-card sequence" aria-labelledby="sequence-title">
+      <div class="game-head"><span>03 / SEQUENCE RECALL</span><span class="game-tag">MEMORY</span></div>
+      <h2 id="sequence-title">FOLLOW THE CHAOS.</h2>
+      <p class="game-description">Watch the sequence light up, then repeat it in the same order. Each round adds one more step.</p>
+      <div class="sequence-top"><strong id="sequence-level">LEVEL 0</strong><span id="sequence-status" aria-live="polite">READY WHEN YOU ARE</span></div>
+      <div class="sequence-grid" id="sequence-grid">
+        <button type="button" data-pad="0" aria-label="Sequence pad one">01</button>
+        <button type="button" data-pad="1" aria-label="Sequence pad two">02</button>
+        <button type="button" data-pad="2" aria-label="Sequence pad three">03</button>
+        <button type="button" data-pad="3" aria-label="Sequence pad four">04</button>
+      </div>
+      <div class="game-foot"><span>WATCH → REMEMBER → REPEAT</span><button class="text-button" id="sequence-start" type="button">START GAME ↗</button></div>
+    </section>
+    <p class="disclaimer">LOCAL SCORES ARE STORED ONLY IN THIS BROWSER. HAVE FUN, TAKE BREAKS, AND PLAY AT YOUR OWN PACE.</p>
+  </main>
+</BaseLayout>
+<script>
+  // Reaction test
+  const stage = document.querySelector<HTMLButtonElement>('#reaction-stage');
+  const reactionMessage = document.querySelector<HTMLElement>('#reaction-message');
+  const reactionSub = document.querySelector<HTMLElement>('#reaction-sub');
+  const reactionResult = document.querySelector<HTMLElement>('#reaction-result');
+  const bestReaction = document.querySelector<HTMLElement>('#best-reaction');
+  const reactionReset = document.querySelector<HTMLButtonElement>('#reaction-reset');
+  let reactionState: 'idle' | 'waiting' | 'ready' | 'result' = 'idle';
+  let reactionTimer: ReturnType<typeof setTimeout> | undefined;
+  let readyAt = 0;
+  let best = Number(localStorage.getItem('bm-arcade-reaction') ?? 0);
+  function showBest() {
+    const label = best ? best + ' MS' : '—';
+    if (bestReaction) bestReaction.textContent = label;
+    if (reactionResult) reactionResult.textContent = 'PERSONAL BEST: ' + label;
+  }
+  function resetReaction() {
+    if (reactionTimer) clearTimeout(reactionTimer);
+    reactionState = 'idle';
+    stage?.classList.remove('ready','early');
+    stage?.classList.add('waiting');
+    if (reactionMessage) reactionMessage.textContent = 'PRESS TO START';
+    if (reactionSub) reactionSub.textContent = 'A RANDOM WAIT. STAY READY.';
+  }
+  stage?.addEventListener('click', () => {
+    if (reactionState === 'idle' || reactionState === 'result') {
+      reactionState = 'waiting';
+      stage.classList.remove('ready','early');
+      stage.classList.add('waiting');
+      if (reactionMessage) reactionMessage.textContent = 'WAIT FOR LIME...';
+      if (reactionSub) reactionSub.textContent = 'TOO EARLY? ROUND RESETS.';
+      reactionTimer = setTimeout(() => {
+        reactionState = 'ready';
+        readyAt = performance.now();
+        stage.classList.remove('waiting');
+        stage.classList.add('ready');
+        if (reactionMessage) reactionMessage.textContent = 'CLICK NOW!';
+        if (reactionSub) reactionSub.textContent = 'GO GO GO';
+      }, 1300 + Math.random() * 2600);
+    } else if (reactionState === 'waiting') {
+      if (reactionTimer) clearTimeout(reactionTimer);
+      reactionState = 'idle';
+      stage.classList.remove('waiting');
+      stage.classList.add('early');
+      if (reactionMessage) reactionMessage.textContent = 'TOO SOON!';
+      if (reactionSub) reactionSub.textContent = 'WAIT FOR THE LIME PANEL. TRY AGAIN.';
+    } else if (reactionState === 'ready') {
+      const elapsed = Math.round(performance.now() - readyAt);
+      reactionState = 'result';
+      stage.classList.remove('ready');
+      stage.classList.add('waiting');
+      if (reactionMessage) reactionMessage.textContent = elapsed + ' MS';
+      if (reactionSub) reactionSub.textContent = elapsed < 250 ? 'LIGHTNING FAST.' : 'ROUND COMPLETE. TRY AGAIN?';
+      if (!best || elapsed < best) {
+        best = elapsed;
+        localStorage.setItem('bm-arcade-reaction', String(best));
+        showBest();
+      }
+      if (reactionResult) reactionResult.textContent = 'YOUR TIME: ' + elapsed + ' MS / BEST: ' + (best || elapsed) + ' MS';
+    }
+  });
+  reactionReset?.addEventListener('click', resetReaction);
+  showBest();
+
+  // Memory match
+  const memoryGrid = document.querySelector<HTMLElement>('#memory-grid');
+  const memoryMoves = document.querySelector<HTMLElement>('#memory-moves');
+  const memoryPairs = document.querySelector<HTMLElement>('#memory-pairs');
+  const memoryMessage = document.querySelector<HTMLElement>('#memory-message');
+  const memoryRecord = document.querySelector<HTMLElement>('#memory-record');
+  const memoryNew = document.querySelector<HTMLButtonElement>('#memory-new');
+  const symbols = ['✳','◇','⌘','⌁','◉','⌬'];
+  let firstCard: HTMLButtonElement | null = null;
+  let lockBoard = false;
+  let moves = 0;
+  let pairs = 0;
+  let memoryBest = Number(localStorage.getItem('bm-arcade-memory') ?? 0);
+  let mismatchTimer: ReturnType<typeof setTimeout> | undefined;
+  function shuffle<T>(items: T[]): T[] {
+    const copy = [...items];
+    for (let i=copy.length-1;i>0;i--) {
+      const j = Math.floor(Math.random() * (i+1));
+      [copy[i],copy[j]] = [copy[j],copy[i]];
+    }
+    return copy;
+  }
+  function renderMemory() {
+    if (!memoryGrid) return;
+    memoryGrid.replaceChildren();
+    shuffle([...symbols,...symbols]).forEach((symbol,index) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'memory-card';
+      card.dataset.symbol = symbol;
+      card.setAttribute('aria-label','Hidden card ' + (index+1));
+      card.innerHTML = '<span class="card-back">?</span><span class="card-front"></span>';
+      card.querySelector<HTMLElement>('.card-front')!.textContent = symbol;
+      card.addEventListener('click', () => flipCard(card));
+      memoryGrid.append(card);
+    });
+  }
+  function updateMemory() {
+    if (memoryMoves) memoryMoves.textContent = 'MOVES: ' + moves;
+    if (memoryPairs) memoryPairs.textContent = 'PAIRS: ' + pairs + ' / 6';
+  }
+  function flipCard(card: HTMLButtonElement) {
+    if (lockBoard || card.classList.contains('revealed') || card.classList.contains('matched')) return;
+    card.classList.add('revealed');
+    if (!firstCard) { firstCard = card; return; }
+    moves++;
+    const secondCard = card;
+    updateMemory();
+    if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+      firstCard.classList.add('matched'); secondCard.classList.add('matched');
+      firstCard.disabled = true; secondCard.disabled = true;
+      firstCard = null; pairs++; updateMemory();
+      if (pairs === 6) {
+        if (memoryMessage) memoryMessage.textContent = 'BOARD CLEARED IN ' + moves + ' MOVES!';
+        if (!memoryBest || moves < memoryBest) {
+          memoryBest = moves;
+          localStorage.setItem('bm-arcade-memory', String(memoryBest));
+          if (memoryRecord) memoryRecord.textContent = memoryBest + ' MOVES';
+        }
+      } else if (memoryMessage) memoryMessage.textContent = 'MATCH FOUND. KEEP GOING.';
+    } else {
+      lockBoard = true;
+      const first = firstCard;
+      firstCard = null;
+      mismatchTimer = setTimeout(() => {
+        first.classList.remove('revealed'); secondCard.classList.remove('revealed');
+        lockBoard = false;
+      }, 750);
+    }
+  }
+  function newMemoryRound() {
+    if (mismatchTimer) clearTimeout(mismatchTimer);
+    firstCard = null; lockBoard = false; moves = 0; pairs = 0;
+    if (memoryMessage) memoryMessage.textContent = 'Find the six matching pairs.';
+    updateMemory(); renderMemory();
+  }
+  if (memoryRecord) memoryRecord.textContent = memoryBest ? memoryBest + ' MOVES' : '—';
+  memoryNew?.addEventListener('click', newMemoryRound);
+  newMemoryRound();
+
+  // Sequence recall
+  const sequenceGrid = document.querySelector<HTMLElement>('#sequence-grid');
+  const sequenceLevel = document.querySelector<HTMLElement>('#sequence-level');
+  const sequenceStatus = document.querySelector<HTMLElement>('#sequence-status');
+  const sequenceStart = document.querySelector<HTMLButtonElement>('#sequence-start');
+  const pads = [...document.querySelectorAll<HTMLButtonElement>('[data-pad]')];
+  let sequence: number[] = [];
+  let playerStep = 0;
+  let sequenceBusy = false;
+  let sequenceTimer: ReturnType<typeof setTimeout> | undefined;
+  function lightPad(index: number) {
+    const pad = pads[index];
+    if (!pad) return;
+    pad.classList.add('lit');
+    setTimeout(() => pad.classList.remove('lit'), 360);
+  }
+  function playSequence() {
+    sequenceBusy = true;
+    if (sequenceStatus) sequenceStatus.textContent = 'WATCH THE PATTERN';
+    let index = 0;
+    const tick = () => {
+      if (index >= sequence.length) {
+        sequenceBusy = false; playerStep = 0;
+        if (sequenceStatus) sequenceStatus.textContent = 'YOUR TURN — REPEAT IT';
+        return;
+      }
+      lightPad(sequence[index++]);
+      sequenceTimer = setTimeout(tick, 650);
+    };
+    sequenceTimer = setTimeout(tick, 450);
+  }
+  function nextSequenceRound() {
+    sequence.push(Math.floor(Math.random() * 4));
+    if (sequenceLevel) sequenceLevel.textContent = 'LEVEL ' + sequence.length;
+    playSequence();
+  }
+  function startSequence() {
+    if (sequenceTimer) clearTimeout(sequenceTimer);
+    sequence = []; playerStep = 0; sequenceBusy = false;
+    nextSequenceRound();
+    if (sequenceStart) sequenceStart.textContent = 'RESTART ↻';
+  }
+  pads.forEach((pad,index) => pad.addEventListener('click', () => {
+    if (sequenceBusy || !sequence.length || playerStep >= sequence.length) return;
+    lightPad(index);
+    if (index !== sequence[playerStep]) {
+      if (sequenceStatus) sequenceStatus.textContent = 'NOT QUITE — PRESS RESTART';
+      sequence = []; playerStep = 0;
+      if (sequenceLevel) sequenceLevel.textContent = 'LEVEL 0';
+      return;
+    }
+    playerStep++;
+    if (playerStep === sequence.length) {
+      if (sequenceStatus) sequenceStatus.textContent = 'NICE. NEXT LEVEL...';
+      sequenceBusy = true;
+      sequenceTimer = setTimeout(nextSequenceRound, 700);
+    }
+  }));
+  sequenceStart?.addEventListener('click', startSequence);
+</script>
+<style>
+.page{padding:5rem 0 7rem}.eyebrow,.game-head,.game-tag,.arcade-stats span,.game-foot,.memory-status,.sequence-top,.disclaimer{font:600 .62rem var(--font-mono);letter-spacing:.1em}.eyebrow{color:var(--acid)}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin:3rem 0 4rem}.heading h1{font-size:clamp(5rem,14vw,11rem);line-height:.75;letter-spacing:-.11em;margin:0}.heading h1 span{color:var(--acid)}.heading>p{max-width:23rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.arcade-stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-bottom:3rem}.arcade-stats div{padding:1rem 1.2rem;border-right:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:.5rem}.arcade-stats div:last-child{border:0}.arcade-stats span{color:var(--muted);font-size:.55rem}.arcade-stats strong{font-size:1.3rem;letter-spacing:-.05em}.game-card{border:1px solid var(--line);padding:clamp(1rem,3vw,2rem);margin:0 0 2rem;background:var(--surface)}.game-head{display:flex;justify-content:space-between;color:var(--muted)}.game-tag{color:var(--acid);font-size:.55rem}.game-card h2{font-size:clamp(2rem,6vw,4.5rem);letter-spacing:-.08em;line-height:.9;margin:1.5rem 0 .7rem}.game-description{max-width:40rem;color:var(--muted);line-height:1.7;font-size:.9rem;margin-bottom:1.5rem}.reaction-stage{width:100%;min-height:16rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;border:1px solid var(--line);background:#20202a;color:var(--text);cursor:pointer;transition:background .15s,color .15s}.reaction-stage .stage-symbol{font-size:3rem;color:var(--acid)}.reaction-stage strong{font:900 clamp(1.2rem,4vw,2.2rem) var(--font-mono);letter-spacing:.05em}.reaction-stage small{font: .58rem var(--font-mono);letter-spacing:.1em;color:var(--muted)}.reaction-stage.ready{background:var(--acid);color:#101014}.reaction-stage.ready .stage-symbol,.reaction-stage.ready small{color:#101014}.reaction-stage.early{background:#542b35;border-color:#ff765e}.reaction-stage.early .stage-symbol{color:#ff765e}.game-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted);margin-top:1rem;flex-wrap:wrap}.text-button{border:0;background:transparent;color:var(--acid);font:inherit;cursor:pointer}.memory-status,.sequence-top{display:flex;justify-content:space-between;color:var(--acid);margin:1rem 0}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;max-width:38rem;margin:1rem auto}.memory-card{aspect-ratio:1;border:1px solid var(--line);background:#22222c;color:var(--acid);font-size:clamp(1.5rem,5vw,3rem);cursor:pointer;position:relative}.memory-card .card-front{display:none}.memory-card.revealed .card-back,.memory-card.matched .card-back{display:none}.memory-card.revealed .card-front,.memory-card.matched .card-front{display:inline}.memory-card.matched{border-color:var(--acid);background:rgba(197,255,74,.12);cursor:default}.sequence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;max-width:25rem;margin:1.5rem auto}.sequence-grid button{aspect-ratio:1.5;border:1px solid var(--line);background:#22222c;color:var(--muted);font:700 1.2rem var(--font-mono);cursor:pointer;transition:background .15s,border-color .15s}.sequence-grid button:nth-child(1){border-radius:2rem 0 0 0}.sequence-grid button:nth-child(2){border-radius:0 2rem 0 0}.sequence-grid button:nth-child(3){border-radius:0 0 0 2rem}.sequence-grid button:nth-child(4){border-radius:0 0 2rem 0}.sequence-grid button.lit{background:var(--acid);border-color:var(--acid);color:#101014}.disclaimer{color:var(--muted);font-size:.57rem;line-height:1.8;margin-top:3rem}@media(max-width:700px){.page{padding:4rem 0 5rem}.heading{display:block;margin:2.5rem 0 3rem}.heading>p{margin-top:2rem}.arcade-stats div{display:flex;flex-direction:column;align-items:flex-start;padding:.8rem .5rem}.arcade-stats strong{font-size:1.1rem}.reaction-stage{min-height:13rem}.memory-grid{gap:.4rem}.game-foot{font-size:.55rem}}@media(prefers-reduced-motion:reduce){.reaction-stage,.sequence-grid button{transition:none}}
