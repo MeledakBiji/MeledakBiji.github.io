@@ -1,15 +1,18 @@
 <header class="site-header">
   <a class="brand" href="/" aria-label="BIJI MELEDAK home">BM<span>®</span></a>
   <nav aria-label="Main navigation">
-    <a href="#projects">WORK</a>
+    <a href="#about">ABOUT</a>
+    <a href="#work">WORK</a>
     <a href="#lab">LAB</a>
   </nav>
 </header>
 <style>
-  .site-header { display:flex; align-items:center; justify-content:space-between; padding:1.25rem 0; border-bottom:1px solid var(--line); }
+  .site-header { display:flex; align-items:center; justify-content:space-between; padding:1.25rem 0; border-bottom:1px solid var(--line); position:relative; z-index:5; }
   .brand { font-weight:900; font-size:1.2rem; letter-spacing:-.08em; }
   .brand span { color:var(--acid); font-size:.6rem; vertical-align:top; margin-left:.15rem; }
   nav { display:flex; gap:clamp(1rem,4vw,2.5rem); font:600 .7rem var(--font-mono); letter-spacing:.1em; }
-  nav a { color:var(--muted); }
+  nav a { color:var(--muted); transition:color .2s ease; }
   nav a:hover { color:var(--acid); }
+  @media (max-width:420px) { nav { gap:.75rem; font-size:.6rem; } }
+  @media (prefers-reduced-motion:reduce) { nav a { transition:none; } }
 </style>
