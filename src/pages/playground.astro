@@ -27,6 +27,29 @@ import SiteHeader from '../components/SiteHeader.astro';
         <div class="control-group"><span class="control-label">COMPOSITION</span><button class="shuffle" id="shuffle">↻ REMIX THE CANVAS</button></div>
       </div>
       <p class="experiment-note" id="experiment-note" aria-live="polite">Palette: Acid green. Composition: Original arrangement.</p>
+      <div class="studio-controls">
+        <div class="studio-heading"><span class="eyebrow">COMPOSITION STUDIO / 002</span><span class="studio-hint">TUNE EACH OBJECT</span></div>
+        <div class="studio-row">
+          <label class="studio-field">OBJECT
+            <select id="shape-select"><option value="a">01 / BM DISC</option><option value="b">02 / ORGANIC FORM</option><option value="c">03 / OUTLINE RING</option></select>
+          </label>
+          <label class="studio-field slider-field">SIZE <output id="size-value">100%</output>
+            <input id="size-control" type="range" min="50" max="150" value="100" />
+          </label>
+          <label class="studio-field slider-field">ROTATION <output id="rotation-value">0°</output>
+            <input id="rotation-control" type="range" min="-180" max="180" value="0" />
+          </label>
+          <label class="studio-field">SHAPE
+            <select id="shape-type"><option value="circle">CIRCLE</option><option value="square">SQUARE</option><option value="diamond">DIAMOND</option><option value="blob">BLOB</option></select>
+          </label>
+        </div>
+        <div class="studio-actions">
+          <button class="studio-button" id="reset-object" type="button">RESET OBJECT</button>
+          <button class="studio-button primary" id="save-composition" type="button">＋ SAVE COMPOSITION</button>
+        </div>
+        <div class="saved-area"><div class="saved-head"><span class="control-label">YOUR SAVED COMPOSITIONS</span><span id="saved-count">0 SAVED</span></div><div id="saved-list" class="saved-list"><p class="empty-saved">No saved compositions yet. Make something strange.</p></div></div>
+      </div>
+
     </section>
 
     <section class="lab-note">
@@ -73,8 +96,116 @@ import SiteHeader from '../components/SiteHeader.astro';
   }
   swatches.forEach(button => button.addEventListener('click', () => setPalette(button.dataset.palette ?? 'acid')));
   shuffle?.addEventListener('click', remix);
+  type ShapeKey = 'a' | 'b' | 'c';
+  type Composition = { id: number; name: string; palette: string; variant: string; objects: Record<ShapeKey, { size: number; rotation: number; shape: string }> };
+  const shapeSelect = document.querySelector<HTMLSelectElement>('#shape-select');
+  const sizeControl = document.querySelector<HTMLInputElement>('#size-control');
+  const rotationControl = document.querySelector<HTMLInputElement>('#rotation-control');
+  const shapeType = document.querySelector<HTMLSelectElement>('#shape-type');
+  const sizeValue = document.querySelector<HTMLOutputElement>('#size-value');
+  const rotationValue = document.querySelector<HTMLOutputElement>('#rotation-value');
+  const saveButton = document.querySelector<HTMLButtonElement>('#save-composition');
+  const resetButton = document.querySelector<HTMLButtonElement>('#reset-object');
+  const savedList = document.querySelector<HTMLElement>('#saved-list');
+  const savedCount = document.querySelector<HTMLElement>('#saved-count');
+  const objectState: Record<ShapeKey, { size: number; rotation: number; shape: string }> = {
+    a: { size: 100, rotation: 0, shape: 'circle' },
+    b: { size: 100, rotation: 24, shape: 'blob' },
+    c: { size: 100, rotation: 0, shape: 'circle' }
+  };
+  const storageKey = 'bm-chaos-compositions-v1';
+  function selectedKey(): ShapeKey { return (shapeSelect?.value ?? 'a') as ShapeKey; }
+  function renderObject(key: ShapeKey) {
+    const element = canvas?.querySelector<HTMLElement>('[data-shape="' + key + '"]');
+    const state = objectState[key];
+    if (!element) return;
+    element.style.setProperty('--object-scale', String(state.size / 100));
+    element.style.setProperty('--object-rotation', state.rotation + 'deg');
+    element.dataset.form = state.shape;
+  }
+  function syncControls() {
+    const state = objectState[selectedKey()];
+    if (sizeControl) sizeControl.value = String(state.size);
+    if (rotationControl) rotationControl.value = String(state.rotation);
+    if (shapeType) shapeType.value = state.shape;
+    if (sizeValue) sizeValue.value = state.size + '%';
+    if (rotationValue) rotationValue.value = state.rotation + '°';
+  }
+  function updateSelectedObject() {
+    const key = selectedKey();
+    objectState[key].size = Number(sizeControl?.value ?? 100);
+    objectState[key].rotation = Number(rotationControl?.value ?? 0);
+    objectState[key].shape = shapeType?.value ?? 'circle';
+    if (sizeValue) sizeValue.value = objectState[key].size + '%';
+    if (rotationValue) rotationValue.value = objectState[key].rotation + '°';
+    renderObject(key);
+  }
+  function readSaved(): Composition[] {
+    try { return JSON.parse(localStorage.getItem(storageKey) ?? '[]') as Composition[]; }
+    catch { return []; }
+  }
+  function renderSaved() {
+    const saved = readSaved();
+    if (savedCount) savedCount.textContent = saved.length + ' SAVED';
+    if (!savedList) return;
+    savedList.replaceChildren();
+    if (!saved.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-saved';
+      empty.textContent = 'No saved compositions yet. Make something strange.';
+      savedList.append(empty);
+      return;
+    }
+    saved.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'saved-item';
+      const name = document.createElement('span');
+      name.textContent = item.name;
+      const load = document.createElement('button');
+      load.type = 'button'; load.textContent = 'LOAD'; load.addEventListener('click', () => applyComposition(item));
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.textContent = 'DELETE'; remove.addEventListener('click', () => {
+        localStorage.setItem(storageKey, JSON.stringify(readSaved().filter(savedItem => savedItem.id !== item.id)));
+        renderSaved();
+      });
+      row.append(name, load, remove);
+      savedList.append(row);
+    });
+  }
+  function applyComposition(item: Composition) {
+    setPalette(item.palette);
+    canvas?.classList.remove('remix-a', 'remix-b', 'remix-c');
+    if (item.variant) canvas?.classList.add(item.variant);
+    Object.assign(objectState, item.objects);
+    (['a','b','c'] as ShapeKey[]).forEach(renderObject);
+    syncControls();
+    if (note) note.textContent = 'Loaded: ' + item.name + '.';
+  }
+  shapeSelect?.addEventListener('change', syncControls);
+  sizeControl?.addEventListener('input', updateSelectedObject);
+  rotationControl?.addEventListener('input', updateSelectedObject);
+  shapeType?.addEventListener('change', updateSelectedObject);
+  resetButton?.addEventListener('click', () => {
+    objectState[selectedKey()] = { size: 100, rotation: 0, shape: selectedKey() === 'b' ? 'blob' : 'circle' };
+    syncControls(); renderObject(selectedKey());
+  });
+  saveButton?.addEventListener('click', () => {
+    const saved = readSaved();
+    const id = Date.now();
+    const name = 'COMPOSITION ' + String(saved.length + 1).padStart(2, '0');
+    const variant = ['remix-a','remix-b','remix-c'].find(item => canvas?.classList.contains(item)) ?? '';
+    saved.unshift({ id, name, palette: currentPalette, variant, objects: JSON.parse(JSON.stringify(objectState)) as Composition['objects'] });
+    localStorage.setItem(storageKey, JSON.stringify(saved.slice(0, 12)));
+    renderSaved();
+    if (note) note.textContent = name + ' saved in this browser.';
+  });
+  (['a','b','c'] as ShapeKey[]).forEach(renderObject);
+  syncControls();
+  renderSaved();
+
 </script>
 <style>
-.page{padding:5rem 0 7rem}.eyebrow,.control-label,.canvas-label,.canvas-coordinate,.live,.experiment-note,.lab-note>a{font:600 .65rem var(--font-mono);letter-spacing:.1em}.eyebrow{color:var(--acid)}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin:3rem 0 4rem}.heading h1{font-size:clamp(4rem,11vw,9.5rem);line-height:.8;letter-spacing:-.1em;margin:0}.heading h1 span{color:var(--acid)}.heading>p{max-width:22rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.experiment{border:1px solid var(--line);padding:1.5rem;background:var(--surface)}.experiment-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}.experiment-top h2{font-size:clamp(1.5rem,4vw,2.5rem);letter-spacing:-.06em;margin:.5rem 0 0}.live{color:var(--muted);font-size:.58rem}.live i{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--acid);margin-right:.5rem}.canvas{height:clamp(20rem,48vw,34rem);position:relative;overflow:hidden;background:#111117;isolation:isolate;--shape-a:#c5ff4a;--shape-b:#657bff;--shape-c:#f4f2ec}.canvas-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent)}.shape{position:absolute;transition:all .7s cubic-bezier(.2,.8,.2,1)}.shape-a{width:34%;aspect-ratio:1;background:var(--shape-a);left:13%;top:14%;border-radius:50%;display:grid;place-items:center;color:#101014;font-size:clamp(3rem,9vw,8rem);font-weight:950;letter-spacing:-.12em}.shape-b{width:31%;aspect-ratio:1;background:var(--shape-b);right:15%;top:17%;border-radius:44% 56% 65% 35% / 43% 35% 65% 57%;transform:rotate(24deg)}.shape-c{width:27%;aspect-ratio:1;border:clamp(1rem,3vw,2.5rem) solid var(--shape-c);left:37%;bottom:-11%;border-radius:50%}.canvas-label,.canvas-coordinate{position:absolute;bottom:1rem;color:rgba(255,255,255,.65);font-size:.55rem}.canvas-label{left:1rem}.canvas-coordinate{right:1rem;text-align:right}.remix-a .shape-a{left:56%;top:9%;border-radius:18% 82% 25% 75%;transform:rotate(28deg)}.remix-a .shape-b{right:53%;top:39%;border-radius:50%;transform:rotate(-30deg) scale(.8)}.remix-a .shape-c{left:17%;bottom:-16%;transform:rotate(50deg)}.remix-b .shape-a{left:34%;top:38%;transform:scale(.72) rotate(-18deg);border-radius:12%}.remix-b .shape-b{right:5%;top:7%;transform:rotate(70deg) scale(1.1)}.remix-b .shape-c{left:4%;bottom:1%;transform:scale(.8)}.remix-c .shape-a{left:4%;top:48%;transform:scale(.82);border-radius:20%}.remix-c .shape-b{right:29%;top:3%;transform:rotate(-55deg) scale(.72)}.remix-c .shape-c{left:58%;bottom:-25%;transform:scale(1.2)}.controls{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.5rem 0 .5rem}.control-group{display:flex;align-items:center;gap:1.2rem}.control-label{color:var(--muted);font-size:.58rem}.swatches{display:flex;gap:.55rem}.swatch{width:2rem;height:2rem;border:1px solid var(--line);background:transparent;border-radius:50%;padding:4px;cursor:pointer}.swatch i{display:block;width:100%;height:100%;border-radius:50%;background:var(--swatch)}.swatch[data-palette=acid]{--swatch:#c5ff4a}.swatch[data-palette=blue]{--swatch:#657bff}.swatch[data-palette=mono]{--swatch:#f4f2ec}.swatch.selected{border-color:var(--acid);outline:1px solid var(--acid);outline-offset:2px}.shuffle{border:1px solid var(--acid);background:var(--acid);color:var(--bg);padding:.85rem 1.1rem;font:700 .65rem var(--font-mono);letter-spacing:.07em;cursor:pointer}.shuffle:hover{filter:brightness(1.08)}.experiment-note{color:var(--muted);font-size:.58rem;margin:1.2rem 0 0}.lab-note{margin:6rem 0 0;padding:2rem;border:1px solid var(--line)}.lab-note p{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.3;letter-spacing:-.04em;max-width:55rem;margin:1.5rem 0 2rem}.lab-note>a{display:flex;justify-content:space-between;border-bottom:1px solid var(--acid);padding:1rem 0}.lab-note>a span{color:var(--acid)}@media(max-width:700px){.page{padding:4rem 0 5rem}.heading{display:block;margin:2.5rem 0 3rem}.heading>p{margin-top:2rem}.experiment{padding:.8rem}.experiment-top{align-items:flex-start}.live{font-size:.5rem}.controls{align-items:flex-start;flex-direction:column;gap:1rem}.control-group{justify-content:space-between;width:100%}.canvas{height:23rem}.shape-a{width:42%;left:5%}.shape-b{width:38%;right:5%}.shape-c{width:35%;left:33%}.lab-note{margin-top:4rem;padding:1.2rem}}
+.page{padding:5rem 0 7rem}.eyebrow,.control-label,.canvas-label,.canvas-coordinate,.live,.experiment-note,.lab-note>a{font:600 .65rem var(--font-mono);letter-spacing:.1em}.eyebrow{color:var(--acid)}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin:3rem 0 4rem}.heading h1{font-size:clamp(4rem,11vw,9.5rem);line-height:.8;letter-spacing:-.1em;margin:0}.heading h1 span{color:var(--acid)}.heading>p{max-width:22rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.experiment{border:1px solid var(--line);padding:1.5rem;background:var(--surface)}.experiment-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}.experiment-top h2{font-size:clamp(1.5rem,4vw,2.5rem);letter-spacing:-.06em;margin:.5rem 0 0}.live{color:var(--muted);font-size:.58rem}.live i{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--acid);margin-right:.5rem}.canvas{height:clamp(20rem,48vw,34rem);position:relative;overflow:hidden;background:#111117;isolation:isolate;--shape-a:#c5ff4a;--shape-b:#657bff;--shape-c:#f4f2ec}.canvas-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent)}.shape{position:absolute;transition:all .7s cubic-bezier(.2,.8,.2,1)}.shape-a{width:34%;aspect-ratio:1;background:var(--shape-a);left:13%;top:14%;border-radius:50%;display:grid;place-items:center;color:#101014;font-size:clamp(3rem,9vw,8rem);font-weight:950;letter-spacing:-.12em}.shape-b{width:31%;aspect-ratio:1;background:var(--shape-b);right:15%;top:17%;border-radius:44% 56% 65% 35% / 43% 35% 65% 57%;transform:rotate(24deg)}.shape-c{width:27%;aspect-ratio:1;border:clamp(1rem,3vw,2.5rem) solid var(--shape-c);left:37%;bottom:-11%;border-radius:50%}.canvas-label,.canvas-coordinate{position:absolute;bottom:1rem;color:rgba(255,255,255,.65);font-size:.55rem}.canvas-label{left:1rem}.canvas-coordinate{right:1rem;text-align:right}.remix-a .shape-a{left:56%;top:9%;border-radius:18% 82% 25% 75%;transform:rotate(28deg)}.remix-a .shape-b{right:53%;top:39%;border-radius:50%;transform:rotate(-30deg) scale(.8)}.remix-a .shape-c{left:17%;bottom:-16%;transform:rotate(50deg)}.remix-b .shape-a{left:34%;top:38%;transform:scale(.72) rotate(-18deg);border-radius:12%}.remix-b .shape-b{right:5%;top:7%;transform:rotate(70deg) scale(1.1)}.remix-b .shape-c{left:4%;bottom:1%;transform:scale(.8)}.remix-c .shape-a{left:4%;top:48%;transform:scale(.82);border-radius:20%}.remix-c .shape-b{right:29%;top:3%;transform:rotate(-55deg) scale(.72)}.remix-c .shape-c{left:58%;bottom:-25%;transform:scale(1.2)}.controls{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.5rem 0 .5rem}.control-group{display:flex;align-items:center;gap:1.2rem}.control-label{color:var(--muted);font-size:.58rem}.swatches{display:flex;gap:.55rem}.swatch{width:2rem;height:2rem;border:1px solid var(--line);background:transparent;border-radius:50%;padding:4px;cursor:pointer}.swatch i{display:block;width:100%;height:100%;border-radius:50%;background:var(--swatch)}.swatch[data-palette=acid]{--swatch:#c5ff4a}.swatch[data-palette=blue]{--swatch:#657bff}.swatch[data-palette=mono]{--swatch:#f4f2ec}.swatch.selected{border-color:var(--acid);outline:1px solid var(--acid);outline-offset:2px}.shuffle{border:1px solid var(--acid);background:var(--acid);color:var(--bg);padding:.85rem 1.1rem;font:700 .65rem var(--font-mono);letter-spacing:.07em;cursor:pointer}.shuffle:hover{filter:brightness(1.08)}.experiment-note{color:var(--muted);font-size:.58rem;margin:1.2rem 0 0}.studio-controls{margin-top:1.5rem;padding:1.2rem;border:1px solid var(--line);background:rgba(255,255,255,.02)}.studio-heading,.saved-head,.studio-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem}.studio-hint,.saved-head>span:last-child{font:600 .55rem var(--font-mono);letter-spacing:.1em;color:var(--muted)}.studio-row{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;gap:1rem;margin:1.4rem 0}.studio-field{display:flex;flex-direction:column;gap:.6rem;color:var(--muted);font:600 .58rem var(--font-mono);letter-spacing:.08em}.studio-field select{width:100%;padding:.7rem;background:#111117;border:1px solid var(--line);color:var(--text);font: .65rem var(--font-mono)}.slider-field{display:grid;grid-template-columns:1fr auto;align-items:center}.slider-field input{grid-column:1/-1;width:100%;accent-color:var(--acid)}.slider-field output{color:var(--acid)}.studio-actions{justify-content:flex-start;flex-wrap:wrap}.studio-button{padding:.75rem .9rem;border:1px solid var(--line);background:transparent;color:var(--text);font:600 .58rem var(--font-mono);letter-spacing:.08em;cursor:pointer}.studio-button.primary{border-color:var(--acid);background:var(--acid);color:var(--bg)}.saved-area{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line)}.saved-list{display:grid;gap:.4rem;margin-top:.7rem}.empty-saved{font-size:.7rem;color:var(--muted)}.saved-item{display:grid;grid-template-columns:1fr auto auto;gap:.5rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line);font: .62rem var(--font-mono)}.saved-item button{border:1px solid var(--line);background:transparent;color:var(--acid);padding:.4rem .55rem;font:inherit;cursor:pointer}.shape{transform:rotate(var(--object-rotation,0deg)) scale(var(--object-scale,1));transform-origin:center}.shape[data-form="square"]{border-radius:0!important}.shape[data-form="diamond"]{border-radius:0!important;transform:rotate(calc(var(--object-rotation,0deg) + 45deg)) scale(var(--object-scale,1))}.shape[data-form="blob"]{border-radius:44% 56% 65% 35% / 43% 35% 65% 57%}.shape-c[data-form="square"],.shape-c[data-form="diamond"]{border-radius:0!important}
+.lab-note{margin:6rem 0 0;padding:2rem;border:1px solid var(--line)}.lab-note p{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.3;letter-spacing:-.04em;max-width:55rem;margin:1.5rem 0 2rem}.lab-note>a{display:flex;justify-content:space-between;border-bottom:1px solid var(--acid);padding:1rem 0}.lab-note>a span{color:var(--acid)}@media(max-width:700px){.page{padding:4rem 0 5rem}.heading{display:block;margin:2.5rem 0 3rem}.heading>p{margin-top:2rem}.experiment{padding:.8rem}.experiment-top{align-items:flex-start}.live{font-size:.5rem}.controls{align-items:flex-start;flex-direction:column;gap:1rem}.studio-row{grid-template-columns:1fr 1fr}.studio-heading{align-items:flex-start;flex-direction:column}.studio-controls{padding:.9rem}.saved-item{grid-template-columns:1fr auto auto}.control-group{justify-content:space-between;width:100%}.canvas{height:23rem}.shape-a{width:42%;left:5%}.shape-b{width:38%;right:5%}.shape-c{width:35%;left:33%}.lab-note{margin-top:4rem;padding:1.2rem}}
 @media(prefers-reduced-motion:reduce){.shape{transition:none}}
 </style>
