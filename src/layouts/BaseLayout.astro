@@ -13,5 +13,78 @@ const { title = 'BIJI MELEDAK V2' } = Astro.props;
   </head>
   <body>
     <div class="site-shell"><slot /></div>
+    <button class="command-trigger" id="command-trigger" type="button" aria-haspopup="dialog" aria-controls="command-palette"><span>⌕</span> QUICK NAV <kbd>⌘ K</kbd></button>
+    <dialog class="command-palette" id="command-palette" aria-labelledby="command-title">
+      <div class="command-head"><label id="command-title" for="command-search">FIND YOUR WAY AROUND</label><kbd>ESC</kbd></div>
+      <input id="command-search" type="search" placeholder="Search pages and experiments..." autocomplete="off" />
+      <nav class="command-results" id="command-results" aria-label="Quick navigation">
+        <a href="/" data-search="home homepage start"><span>01</span><strong>Home</strong><small>THE FRONT DOOR</small><b>↗</b></a>
+        <a href="/about/" data-search="about philosophy mindset"><span>02</span><strong>About</strong><small>THE MINDSET</small><b>↗</b></a>
+        <a href="/projects/" data-search="projects work archive portfolio"><span>03</span><strong>Projects</strong><small>SELECTED WORK</small><b>↗</b></a>
+        <a href="/skills/" data-search="skills skill tree learning linux network security"><span>04</span><strong>Skill Tree</strong><small>LEARNING MAP</small><b>↗</b></a>
+        <a href="/playground/" data-search="playground chaos engine experiments remix"><span>05</span><strong>Playground</strong><small>MAKE SOME NOISE</small><b>↗</b></a>
+        <a href="/journey/" data-search="journey timeline progress process log"><span>06</span><strong>Journey</strong><small>FIELD NOTES</small><b>↗</b></a>
+      </nav>
+      <p class="command-foot">TYPE TO FILTER <span>BIJI MELEDAK® / V2</span></p>
+    </dialog>
+    <script>
+      const palette = document.querySelector<HTMLDialogElement>('#command-palette');
+      const trigger = document.querySelector<HTMLButtonElement>('#command-trigger');
+      const search = document.querySelector<HTMLInputElement>('#command-search');
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('#command-results a')];
+      function openPalette() {
+        if (!palette) return;
+        palette.showModal();
+        search?.focus();
+      }
+      trigger?.addEventListener('click', openPalette);
+      palette?.addEventListener('click', event => {
+        if (event.target === palette) palette.close();
+      });
+      search?.addEventListener('input', () => {
+        const term = (search.value ?? '').trim().toLowerCase();
+        links.forEach(link => {
+          const text = ((link.textContent ?? '') + ' ' + (link.dataset.search ?? '')).toLowerCase();
+          link.hidden = !text.includes(term);
+        });
+      });
+      document.addEventListener('keydown', event => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          if (palette?.open) palette.close();
+          else openPalette();
+        }
+        if (event.key === '/' && !palette?.open && !['INPUT','TEXTAREA'].includes((document.activeElement as HTMLElement)?.tagName ?? '')) {
+          event.preventDefault();
+          openPalette();
+        }
+      });
+      palette?.addEventListener('close', () => {
+        if (search) {
+          search.value = '';
+          links.forEach(link => link.hidden = false);
+        }
+      });
+    </script>
+    <style>
+      .command-trigger { position:fixed; z-index:20; right:1.25rem; bottom:1.25rem; display:flex; align-items:center; gap:.55rem; border:1px solid var(--line); background:rgba(16,16,20,.88); color:var(--text); padding:.65rem .8rem; font:600 .58rem var(--font-mono); letter-spacing:.08em; cursor:pointer; backdrop-filter:blur(12px); }
+      .command-trigger>span { color:var(--acid); font-size:1rem; }
+      .command-trigger kbd,.command-head kbd { color:var(--muted); border:1px solid var(--line); padding:.2rem .35rem; font:inherit; }
+      .command-trigger:hover { border-color:var(--acid); }
+      .command-palette { width:min(38rem,calc(100% - 2rem)); max-width:none; max-height:min(80vh,42rem); margin:auto; padding:1.2rem; border:1px solid var(--acid); background:#15151b; color:var(--text); box-shadow:0 2rem 8rem rgba(0,0,0,.55); }
+      .command-palette::backdrop { background:rgba(0,0,0,.72); backdrop-filter:blur(5px); }
+      .command-head,.command-foot { display:flex; justify-content:space-between; gap:1rem; color:var(--muted); font:600 .58rem var(--font-mono); letter-spacing:.1em; }
+      .command-palette input { width:100%; margin:1.2rem 0; padding:1rem 0; border:0; border-bottom:1px solid var(--line); outline:none; background:transparent; color:var(--text); font:1rem var(--font-sans); }
+      .command-palette input:focus { border-color:var(--acid); }
+      .command-results { display:grid; }
+      .command-results a { display:grid; grid-template-columns:2rem 1fr auto 1rem; gap:.7rem; align-items:center; padding:.85rem .4rem; border-bottom:1px solid var(--line); }
+      .command-results a:hover { color:var(--acid); background:rgba(197,255,74,.04); }
+      .command-results a[hidden] { display:none; }
+      .command-results a>span,.command-results small { color:var(--muted); font: .55rem var(--font-mono); }
+      .command-results strong { font-size:.95rem; }
+      .command-results b { color:var(--acid); font-weight:400; }
+      .command-foot { margin-top:1rem; }
+      @media(max-width:600px) { .command-trigger { right:.75rem; bottom:.75rem; } .command-results a { grid-template-columns:1.5rem 1fr 1rem; } .command-results small { display:none; } }
+    </style>
   </body>
 </html>
