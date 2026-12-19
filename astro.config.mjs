@@ -1,8 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Configure site and base for GitHub Pages after confirming the final deployment URL.
 export default defineConfig({
+  site: 'https://meledakbiji.github.io',
   output: 'static',
-  // site: 'https://meledakbiji.github.io',
-  // base: '/MeledakBiji.github.io',
 });
