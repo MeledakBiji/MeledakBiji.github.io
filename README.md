@@ -1,23 +1,20 @@
-# Creative Technologist Portfolio
+# Somewhere Between — Creative Technologist Portfolio
 
-A responsive, single-page portfolio for a hybrid creative technologist exploring creative development, digital design, and cybersecurity.
+A responsive experimental editorial portfolio for a hybrid creative technologist.
 
-## Stack
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Google Fonts (Space Grotesk, DM Sans, DM Mono)
+## Art direction
+An unpredictable but coherent mix of editorial typography, graphic-design collage, playful geometry, and restrained interaction. Warm paper, electric blue, and vivid orange replace the previous dark/neon template.
+
+## Built with
+HTML, CSS, vanilla JavaScript, and Google Fonts.
 
 ## Run locally
-Open `index.html` in a browser, or serve this folder with any static web server.
+Open `index.html` in a browser.
 
-## Deploy with GitHub Pages
-This repository is configured for a root-level static site. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+## GitHub Pages
+In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 
-## Before publishing
-- Replace the placeholder email `hello@example.com` in `index.html` with a contact address you want to share publicly.
-- Replace the example work cards with real projects as they are completed. They are clearly labeled as experiments/placeholders for now.
-- Add real profile links only when you are ready to share them.
-
-## License
-Personal portfolio starter. Add a license if you intend to distribute or reuse this project.
+## Personalize before public launch
+- Replace `hello@example.com` with a public contact address you choose.
+- Replace project-direction placeholders with actual work when ready. They are intentionally labeled as explorations, not completed client projects.
+- Add real profile links only when available.
