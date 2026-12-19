@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<BaseLayout title="Playground — BIJI MELEDAK®">
+  <SiteHeader />
+  <main class="page">
+    <p class="eyebrow">04 / THE PLAYGROUND — INTERACTIVE EXPERIMENT</p>
+    <div class="heading"><h1>Make a little<br /><span>beautiful noise.</span></h1><p>A small creative sandbox. Change the palette, remix the shapes, and find a composition you like.</p></div>
+
+    <section class="experiment" aria-labelledby="experiment-title">
+      <div class="experiment-top"><div><span class="eyebrow">EXPERIMENT 001</span><h2 id="experiment-title">CHAOS ENGINE</h2></div><span class="live"><i></i> LIVE PLAYGROUND</span></div>
+      <div class="canvas" id="canvas">
+        <div class="canvas-grid" aria-hidden="true"></div>
+        <div class="shape shape-a" data-shape="a"><span>BM</span></div>
+        <div class="shape shape-b" data-shape="b"></div>
+        <div class="shape shape-c" data-shape="c"></div>
+        <div class="canvas-label">CREATIVE OUTPUT / <span id="seed">001</span></div>
+        <div class="canvas-coordinate">0X / 0Y<br />UNPREDICTABLE BY DESIGN</div>
+      </div>
+      <div class="controls">
+        <div class="control-group"><span class="control-label">COLOR SYSTEM</span><div class="swatches" role="group" aria-label="Choose color palette">
+          <button class="swatch selected" data-palette="acid" aria-label="Acid green palette" aria-pressed="true"><i></i></button>
+          <button class="swatch" data-palette="blue" aria-label="Electric blue palette" aria-pressed="false"><i></i></button>
+          <button class="swatch" data-palette="mono" aria-label="Monochrome palette" aria-pressed="false"><i></i></button>
+        </div></div>
+        <div class="control-group"><span class="control-label">COMPOSITION</span><button class="shuffle" id="shuffle">↻ REMIX THE CANVAS</button></div>
+      </div>
+      <p class="experiment-note" id="experiment-note" aria-live="polite">Palette: Acid green. Composition: Original arrangement.</p>
+    </section>
+
+    <section class="lab-note">
+      <span class="eyebrow">WHY THIS EXISTS</span>
+      <p>Play is part of the process. This tiny experiment is a reminder that visual ideas can be tested, changed, and rebuilt without needing a perfect plan first.</p>
+      <a href="/journey/">FOLLOW THE PROCESS <span>↗</span></a>
+    </section>
+  </main>
+</BaseLayout>
+<script>
+  const canvas = document.querySelector<HTMLElement>('#canvas');
+  const seed = document.querySelector<HTMLElement>('#seed');
+  const note = document.querySelector<HTMLElement>('#experiment-note');
+  const shuffle = document.querySelector<HTMLButtonElement>('#shuffle');
+  const swatches = [...document.querySelectorAll<HTMLButtonElement>('.swatch')];
+  const palettes: Record<string, { label: string; acid: string; second: string; third: string }> = {
+    acid: { label: 'Acid green', acid: '#c5ff4a', second: '#657bff', third: '#f4f2ec' },
+    blue: { label: 'Electric blue', acid: '#657bff', second: '#ff765e', third: '#f4f2ec' },
+    mono: { label: 'Monochrome', acid: '#f4f2ec', second: '#777783', third: '#c5ff4a' }
+  };
+  let currentPalette = 'acid';
+  let count = 1;
+  function setPalette(name: string) {
+    currentPalette = name;
+    const palette = palettes[name];
+    canvas?.style.setProperty('--shape-a', palette.acid);
+    canvas?.style.setProperty('--shape-b', palette.second);
+    canvas?.style.setProperty('--shape-c', palette.third);
+    swatches.forEach(button => {
+      const selected = button.dataset.palette === name;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    if (note) note.textContent = 'Palette: ' + palette.label + '. Composition: ' + (count === 1 ? 'Original arrangement.' : 'Remixed arrangement ' + String(count).padStart(3, '0') + '.');
+  }
+  function remix() {
+    count += 1;
+    canvas?.classList.remove('remix-a', 'remix-b', 'remix-c');
+    const variants = ['remix-a', 'remix-b', 'remix-c'];
+    const variant = variants[(count - 2) % variants.length];
+    canvas?.classList.add(variant);
+    if (seed) seed.textContent = String(count).padStart(3, '0');
+    if (note) note.textContent = 'Palette: ' + palettes[currentPalette].label + '. Composition: Remixed arrangement ' + String(count).padStart(3, '0') + '.';
+  }
+  swatches.forEach(button => button.addEventListener('click', () => setPalette(button.dataset.palette ?? 'acid')));
+  shuffle?.addEventListener('click', remix);
+</script>
+<style>
+.page{padding:5rem 0 7rem}.eyebrow,.control-label,.canvas-label,.canvas-coordinate,.live,.experiment-note,.lab-note>a{font:600 .65rem var(--font-mono);letter-spacing:.1em}.eyebrow{color:var(--acid)}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin:3rem 0 4rem}.heading h1{font-size:clamp(4rem,11vw,9.5rem);line-height:.8;letter-spacing:-.1em;margin:0}.heading h1 span{color:var(--acid)}.heading>p{max-width:22rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.experiment{border:1px solid var(--line);padding:1.5rem;background:var(--surface)}.experiment-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}.experiment-top h2{font-size:clamp(1.5rem,4vw,2.5rem);letter-spacing:-.06em;margin:.5rem 0 0}.live{color:var(--muted);font-size:.58rem}.live i{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--acid);margin-right:.5rem}.canvas{height:clamp(20rem,48vw,34rem);position:relative;overflow:hidden;background:#111117;isolation:isolate;--shape-a:#c5ff4a;--shape-b:#657bff;--shape-c:#f4f2ec}.canvas-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent)}.shape{position:absolute;transition:all .7s cubic-bezier(.2,.8,.2,1)}.shape-a{width:34%;aspect-ratio:1;background:var(--shape-a);left:13%;top:14%;border-radius:50%;display:grid;place-items:center;color:#101014;font-size:clamp(3rem,9vw,8rem);font-weight:950;letter-spacing:-.12em}.shape-b{width:31%;aspect-ratio:1;background:var(--shape-b);right:15%;top:17%;border-radius:44% 56% 65% 35% / 43% 35% 65% 57%;transform:rotate(24deg)}.shape-c{width:27%;aspect-ratio:1;border:clamp(1rem,3vw,2.5rem) solid var(--shape-c);left:37%;bottom:-11%;border-radius:50%}.canvas-label,.canvas-coordinate{position:absolute;bottom:1rem;color:rgba(255,255,255,.65);font-size:.55rem}.canvas-label{left:1rem}.canvas-coordinate{right:1rem;text-align:right}.remix-a .shape-a{left:56%;top:9%;border-radius:18% 82% 25% 75%;transform:rotate(28deg)}.remix-a .shape-b{right:53%;top:39%;border-radius:50%;transform:rotate(-30deg) scale(.8)}.remix-a .shape-c{left:17%;bottom:-16%;transform:rotate(50deg)}.remix-b .shape-a{left:34%;top:38%;transform:scale(.72) rotate(-18deg);border-radius:12%}.remix-b .shape-b{right:5%;top:7%;transform:rotate(70deg) scale(1.1)}.remix-b .shape-c{left:4%;bottom:1%;transform:scale(.8)}.remix-c .shape-a{left:4%;top:48%;transform:scale(.82);border-radius:20%}.remix-c .shape-b{right:29%;top:3%;transform:rotate(-55deg) scale(.72)}.remix-c .shape-c{left:58%;bottom:-25%;transform:scale(1.2)}.controls{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.5rem 0 .5rem}.control-group{display:flex;align-items:center;gap:1.2rem}.control-label{color:var(--muted);font-size:.58rem}.swatches{display:flex;gap:.55rem}.swatch{width:2rem;height:2rem;border:1px solid var(--line);background:transparent;border-radius:50%;padding:4px;cursor:pointer}.swatch i{display:block;width:100%;height:100%;border-radius:50%;background:var(--swatch)}.swatch[data-palette=acid]{--swatch:#c5ff4a}.swatch[data-palette=blue]{--swatch:#657bff}.swatch[data-palette=mono]{--swatch:#f4f2ec}.swatch.selected{border-color:var(--acid);outline:1px solid var(--acid);outline-offset:2px}.shuffle{border:1px solid var(--acid);background:var(--acid);color:var(--bg);padding:.85rem 1.1rem;font:700 .65rem var(--font-mono);letter-spacing:.07em;cursor:pointer}.shuffle:hover{filter:brightness(1.08)}.experiment-note{color:var(--muted);font-size:.58rem;margin:1.2rem 0 0}.lab-note{margin:6rem 0 0;padding:2rem;border:1px solid var(--line)}.lab-note p{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.3;letter-spacing:-.04em;max-width:55rem;margin:1.5rem 0 2rem}.lab-note>a{display:flex;justify-content:space-between;border-bottom:1px solid var(--acid);padding:1rem 0}.lab-note>a span{color:var(--acid)}@media(max-width:700px){.page{padding:4rem 0 5rem}.heading{display:block;margin:2.5rem 0 3rem}.heading>p{margin-top:2rem}.experiment{padding:.8rem}.experiment-top{align-items:flex-start}.live{font-size:.5rem}.controls{align-items:flex-start;flex-direction:column;gap:1rem}.control-group{justify-content:space-between;width:100%}.canvas{height:23rem}.shape-a{width:42%;left:5%}.shape-b{width:38%;right:5%}.shape-c{width:35%;left:33%}.lab-note{margin-top:4rem;padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){.shape{transition:none}}
+</style>
