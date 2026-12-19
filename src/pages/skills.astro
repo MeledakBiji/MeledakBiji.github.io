@@ -16,36 +16,41 @@ import SiteHeader from '../components/SiteHeader.astro';
         <button class="filter" data-filter="security" aria-pressed="false">SECURITY</button>
       </div>
     </div>
+    <section class="progress-panel" aria-label="Learning progress">
+      <div class="progress-top"><span>YOUR LEARNING PROGRESS</span><strong id="progress-count">0 / 9 COMPLETED</strong></div>
+      <div class="progress-track" role="progressbar" aria-label="Skill tree completion" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+      <p id="progress-message">Every completed node moves the map forward. Your progress is saved in this browser.</p>
+    </section>
     <div class="tree-layout">
       <section class="tree" aria-label="Skill tree">
         <div class="branch">
           <div class="branch-label">01 / FOUNDATIONS</div>
           <div class="nodes">
-            <button class="node active" data-category="linux" data-title="Linux Fundamentals" data-level="Foundation" data-description="Understand the Linux environment, navigate directories, inspect files, and work confidently in a dedicated practice folder." data-topics="Terminal basics · Filesystem · Commands · Safe lab habits"><span class="node-icon">⌘</span><strong>Linux Fundamentals</strong><small>FOUNDATION</small></button>
+            <button class="node active" data-id="linux-fundamentals" data-category="linux" data-title="Linux Fundamentals" data-level="Foundation" data-description="Understand the Linux environment, navigate directories, inspect files, and work confidently in a dedicated practice folder." data-topics="Terminal basics · Filesystem · Commands · Safe lab habits"><span class="node-icon">⌘</span><strong>Linux Fundamentals</strong><small>FOUNDATION</small></button>
             <span class="connector"></span>
-            <button class="node" data-category="network" data-title="Networking Basics" data-level="Foundation" data-description="Learn how devices communicate, how addresses and ports work, and how to read basic network information." data-topics="IP addresses · Ports · DNS · TCP/IP"><span class="node-icon">⌁</span><strong>Networking Basics</strong><small>FOUNDATION</small></button>
+            <button class="node" data-id="networking-basics" data-category="network" data-title="Networking Basics" data-level="Foundation" data-description="Learn how devices communicate, how addresses and ports work, and how to read basic network information." data-topics="IP addresses · Ports · DNS · TCP/IP"><span class="node-icon">⌁</span><strong>Networking Basics</strong><small>FOUNDATION</small></button>
             <span class="connector"></span>
-            <button class="node" data-category="security" data-title="Security Principles" data-level="Foundation" data-description="Build a security mindset around confidentiality, integrity, availability, least privilege, and responsible practice." data-topics="CIA triad · Least privilege · Threat awareness · Ethics"><span class="node-icon">◇</span><strong>Security Principles</strong><small>FOUNDATION</small></button>
+            <button class="node" data-id="security-principles" data-category="security" data-title="Security Principles" data-level="Foundation" data-description="Build a security mindset around confidentiality, integrity, availability, least privilege, and responsible practice." data-topics="CIA triad · Least privilege · Threat awareness · Ethics"><span class="node-icon">◇</span><strong>Security Principles</strong><small>FOUNDATION</small></button>
           </div>
         </div>
         <div class="branch branch-next">
           <div class="branch-label">02 / BUILDING BLOCKS</div>
           <div class="nodes">
-            <button class="node" data-category="linux" data-title="Users & Permissions" data-level="Core" data-description="Explore users, groups, file permissions, and why accounts should receive only the access they need." data-topics="Users · Groups · chmod · Ownership"><span class="node-icon">♙</span><strong>Users &amp; Permissions</strong><small>CORE</small></button>
+            <button class="node" data-id="users-permissions" data-category="linux" data-title="Users & Permissions" data-level="Core" data-description="Explore users, groups, file permissions, and why accounts should receive only the access they need." data-topics="Users · Groups · chmod · Ownership"><span class="node-icon">♙</span><strong>Users &amp; Permissions</strong><small>CORE</small></button>
             <span class="connector"></span>
-            <button class="node" data-category="network" data-title="Packet Analysis" data-level="Core" data-description="Practice observing sample or authorized traffic and identifying common protocol fields with a packet analyzer." data-topics="Wireshark · Packet fields · Protocols · Filters"><span class="node-icon">▤</span><strong>Packet Analysis</strong><small>CORE</small></button>
+            <button class="node" data-id="packet-analysis" data-category="network" data-title="Packet Analysis" data-level="Core" data-description="Practice observing sample or authorized traffic and identifying common protocol fields with a packet analyzer." data-topics="Wireshark · Packet fields · Protocols · Filters"><span class="node-icon">▤</span><strong>Packet Analysis</strong><small>CORE</small></button>
             <span class="connector"></span>
-            <button class="node" data-category="security" data-title="Defensive Monitoring" data-level="Core" data-description="Learn how logs and basic monitoring help spot unusual activity in systems you own or are authorized to assess." data-topics="System logs · Indicators · Monitoring · Documentation"><span class="node-icon">◉</span><strong>Defensive Monitoring</strong><small>CORE</small></button>
+            <button class="node" data-id="defensive-monitoring" data-category="security" data-title="Defensive Monitoring" data-level="Core" data-description="Learn how logs and basic monitoring help spot unusual activity in systems you own or are authorized to assess." data-topics="System logs · Indicators · Monitoring · Documentation"><span class="node-icon">◉</span><strong>Defensive Monitoring</strong><small>CORE</small></button>
           </div>
         </div>
         <div class="branch branch-next">
           <div class="branch-label">03 / SPECIALIZATION</div>
           <div class="nodes">
-            <button class="node" data-category="linux" data-title="Linux Administration" data-level="Developing" data-description="Build reliable administration habits: services, updates, backups, and system maintenance in a safe lab." data-topics="Services · Updates · Backups · Maintenance"><span class="node-icon">⌂</span><strong>Linux Administration</strong><small>DEVELOPING</small></button>
+            <button class="node" data-id="linux-administration" data-category="linux" data-title="Linux Administration" data-level="Developing" data-description="Build reliable administration habits: services, updates, backups, and system maintenance in a safe lab." data-topics="Services · Updates · Backups · Maintenance"><span class="node-icon">⌂</span><strong>Linux Administration</strong><small>DEVELOPING</small></button>
             <span class="connector"></span>
-            <button class="node" data-category="network" data-title="Network Defense" data-level="Developing" data-description="Understand defensive network controls and how to document and investigate issues in authorized environments." data-topics="Firewalls · Segmentation · Secure configuration · Incident notes"><span class="node-icon">⌬</span><strong>Network Defense</strong><small>DEVELOPING</small></button>
+            <button class="node" data-id="network-defense" data-category="network" data-title="Network Defense" data-level="Developing" data-description="Understand defensive network controls and how to document and investigate issues in authorized environments." data-topics="Firewalls · Segmentation · Secure configuration · Incident notes"><span class="node-icon">⌬</span><strong>Network Defense</strong><small>DEVELOPING</small></button>
             <span class="connector"></span>
-            <button class="node" data-category="security" data-title="Security Projects" data-level="Developing" data-description="Bring the foundations together through small defensive projects, clear documentation, and review." data-topics="Threat modeling · Hardening · Reports · Reflection"><span class="node-icon">✳</span><strong>Security Projects</strong><small>DEVELOPING</small></button>
+            <button class="node" data-id="security-projects" data-category="security" data-title="Security Projects" data-level="Developing" data-description="Bring the foundations together through small defensive projects, clear documentation, and review." data-topics="Threat modeling · Hardening · Reports · Reflection"><span class="node-icon">✳</span><strong>Security Projects</strong><small>DEVELOPING</small></button>
           </div>
         </div>
       </section>
@@ -55,6 +60,7 @@ import SiteHeader from '../components/SiteHeader.astro';
         <h2 id="detail-title">Linux Fundamentals</h2>
         <p id="detail-description">Understand the Linux environment, navigate directories, inspect files, and work confidently in a dedicated practice folder.</p>
         <div class="detail-topics"><span>LEARNING CONTENT</span><p id="detail-topics">Terminal basics · Filesystem · Commands · Safe lab habits</p></div>
+        <button class="complete-toggle" id="complete-toggle" type="button" aria-pressed="false">＋ MARK AS COMPLETED</button>
         <p class="detail-hint">Select another node to explore its learning path.</p>
       </aside>
     </div>
@@ -101,6 +107,40 @@ import SiteHeader from '../components/SiteHeader.astro';
       nodes.forEach(node => node.classList.remove('active'));
     }
   }
+  const completed = new Set<string>(JSON.parse(localStorage.getItem('bm-skill-progress') ?? '[]'));
+  const progressCount = document.querySelector<HTMLElement>('#progress-count');
+  const progressFill = document.querySelector<HTMLElement>('#progress-fill');
+  const progressBar = document.querySelector<HTMLElement>('#progress-bar');
+  const progressMessage = document.querySelector<HTMLElement>('#progress-message');
+  const completeToggle = document.querySelector<HTMLButtonElement>('#complete-toggle');
+  function updateProgress() {
+    const total = nodes.length;
+    const count = completed.size;
+    if (progressCount) progressCount.textContent = count + ' / ' + total + ' COMPLETED';
+    if (progressFill) progressFill.style.width = (count / total * 100) + '%';
+    progressBar?.setAttribute('aria-valuenow', String(count));
+    if (progressMessage) progressMessage.textContent = count === total ? 'All nodes completed. The next step is to build and document a project.' : count === 0 ? 'Every completed node moves the map forward. Your progress is saved in this browser.' : (total - count) + ' nodes left in this learning map. Keep documenting what you learn.';
+    nodes.forEach(node => {
+      const isDone = completed.has(node.dataset.id ?? '');
+      node.classList.toggle('completed', isDone);
+      node.setAttribute('aria-label', (node.dataset.title ?? 'Skill') + (isDone ? ', completed' : ''));
+    });
+    const selectedId = document.querySelector<HTMLButtonElement>('.node.active')?.dataset.id ?? '';
+    const isSelectedDone = completed.has(selectedId);
+    if (completeToggle) {
+      completeToggle.textContent = isSelectedDone ? '✓ COMPLETED — UNMARK' : '＋ MARK AS COMPLETED';
+      completeToggle.setAttribute('aria-pressed', String(isSelectedDone));
+      completeToggle.disabled = !selectedId;
+    }
+  }
+  completeToggle?.addEventListener('click', () => {
+    const selectedId = document.querySelector<HTMLButtonElement>('.node.active')?.dataset.id;
+    if (!selectedId) return;
+    if (completed.has(selectedId)) completed.delete(selectedId);
+    else completed.add(selectedId);
+    localStorage.setItem('bm-skill-progress', JSON.stringify([...completed]));
+    updateProgress();
+  });
   nodes.forEach(node => node.addEventListener('click', () => selectNode(node)));
   filters.forEach(button => button.addEventListener('click', () => {
     category = button.dataset.filter ?? 'all';
@@ -112,8 +152,10 @@ import SiteHeader from '../components/SiteHeader.astro';
     applyFilters();
   }));
   search?.addEventListener('input', applyFilters);
+  updateProgress();
 </script>
 <style>
-.page{padding:5rem 0 7rem}.eyebrow,.branch-label,.detail-label,.detail-topics span,.disclaimer{font:600 .66rem var(--font-mono);letter-spacing:.11em;color:var(--acid)}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin:3rem 0 4rem}.heading h1{font-size:clamp(4.5rem,12vw,10rem);line-height:.8;letter-spacing:-.1em;margin:0}.heading h1 span{color:var(--acid)}.heading>p{max-width:23rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.toolbar{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.search{display:flex;gap:.6rem;align-items:center;color:var(--acid)}.search input{background:transparent;border:0;color:var(--text);font: .8rem var(--font-mono);outline:none;width:12rem}.filters{display:flex;gap:.5rem;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:.55rem .8rem;font:600 .6rem var(--font-mono);letter-spacing:.08em;cursor:pointer}.filter.active,.filter:hover{border-color:var(--acid);color:var(--acid)}.tree-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:2rem;margin:3rem 0}.tree{min-width:0}.branch{border:1px solid var(--line);padding:1.2rem;margin-bottom:1rem;background:rgba(255,255,255,.015)}.branch-label{color:var(--muted);margin-bottom:1rem}.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:stretch}.node{min-height:9rem;text-align:left;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;cursor:pointer;transition:border-color .2s,transform .2s}.node:hover{transform:translateY(-3px);border-color:var(--acid)}.node.active{border-color:var(--acid);background:rgba(197,255,74,.08)}.node[hidden]{display:none}.node-icon{color:var(--acid);font-size:1.4rem}.node strong{font-size:.85rem;line-height:1.2}.node small{font: .55rem var(--font-mono);color:var(--muted);letter-spacing:.08em}.connector{display:none}.detail{position:sticky;top:1rem;align-self:start;border:1px solid var(--acid);padding:1.5rem;background:var(--surface);min-height:25rem}.detail-label{color:var(--muted);font-size:.58rem}.detail-symbol{font-size:4rem;color:var(--acid);margin:2rem 0 1rem}.detail h2{font-size:2rem;letter-spacing:-.06em;line-height:1;margin:.5rem 0 1rem}.detail>p{color:var(--muted);line-height:1.7;font-size:.9rem}.detail-topics{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.detail-topics span{font-size:.56rem}.detail-topics p{font-size:.8rem;line-height:1.6}.detail .detail-hint{font-size:.68rem;font-style:italic;margin-top:2rem}.disclaimer{color:var(--muted);font-size:.58rem;line-height:1.8;margin-top:3rem}@media(max-width:850px){.tree-layout{grid-template-columns:1fr}.detail{position:static;min-height:0}.heading{display:block}.heading>p{margin-top:2rem}}@media(max-width:560px){.page{padding:4rem 0 5rem}.toolbar{align-items:flex-start;flex-direction:column}.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.node{min-height:8rem}.filters{gap:.35rem}.filter{padding:.5rem .6rem;font-size:.55rem}.branch{padding:.8rem}.detail{padding:1.2rem}}
+.page{padding:5rem 0 7rem}.eyebrow,.branch-label,.detail-label,.detail-topics span,.disclaimer{font:600 .66rem var(--font-mono);letter-spacing:.11em;color:var(--acid)}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin:3rem 0 4rem}.heading h1{font-size:clamp(4.5rem,12vw,10rem);line-height:.8;letter-spacing:-.1em;margin:0}.heading h1 span{color:var(--acid)}.heading>p{max-width:23rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.toolbar{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.search{display:flex;gap:.6rem;align-items:center;color:var(--acid)}.search input{background:transparent;border:0;color:var(--text);font: .8rem var(--font-mono);outline:none;width:12rem}.filters{display:flex;gap:.5rem;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:.55rem .8rem;font:600 .6rem var(--font-mono);letter-spacing:.08em;cursor:pointer}.filter.active,.filter:hover{border-color:var(--acid);color:var(--acid)}.progress-panel{margin:1.5rem 0 2rem;padding:1.1rem 1.2rem;border:1px solid var(--line);background:rgba(197,255,74,.035)}.progress-top{display:flex;justify-content:space-between;gap:1rem;font:600 .62rem var(--font-mono);letter-spacing:.1em}.progress-top span{color:var(--muted)}.progress-top strong{color:var(--acid)}.progress-track{height:5px;background:var(--line);margin:1rem 0 .7rem;overflow:hidden}.progress-track span{display:block;width:0;height:100%;background:var(--acid);transition:width .3s ease}.progress-panel>p{font-size:.68rem;color:var(--muted);margin:0}.node.completed{border-color:rgba(197,255,74,.5)}.node.completed::after{content:'✓ COMPLETED';color:var(--acid);font:600 .5rem var(--font-mono);letter-spacing:.08em}.complete-toggle{margin-top:1rem;width:100%;padding:.85rem;border:1px solid var(--acid);background:transparent;color:var(--acid);font:700 .62rem var(--font-mono);letter-spacing:.08em;cursor:pointer}.complete-toggle:hover:not(:disabled){background:var(--acid);color:var(--bg)}.complete-toggle:disabled{opacity:.4;cursor:not-allowed}
+.tree-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:2rem;margin:3rem 0}.tree{min-width:0}.branch{border:1px solid var(--line);padding:1.2rem;margin-bottom:1rem;background:rgba(255,255,255,.015)}.branch-label{color:var(--muted);margin-bottom:1rem}.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:stretch}.node{min-height:9rem;text-align:left;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;cursor:pointer;transition:border-color .2s,transform .2s}.node:hover{transform:translateY(-3px);border-color:var(--acid)}.node.active{border-color:var(--acid);background:rgba(197,255,74,.08)}.node[hidden]{display:none}.node-icon{color:var(--acid);font-size:1.4rem}.node strong{font-size:.85rem;line-height:1.2}.node small{font: .55rem var(--font-mono);color:var(--muted);letter-spacing:.08em}.connector{display:none}.detail{position:sticky;top:1rem;align-self:start;border:1px solid var(--acid);padding:1.5rem;background:var(--surface);min-height:25rem}.detail-label{color:var(--muted);font-size:.58rem}.detail-symbol{font-size:4rem;color:var(--acid);margin:2rem 0 1rem}.detail h2{font-size:2rem;letter-spacing:-.06em;line-height:1;margin:.5rem 0 1rem}.detail>p{color:var(--muted);line-height:1.7;font-size:.9rem}.detail-topics{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}.detail-topics span{font-size:.56rem}.detail-topics p{font-size:.8rem;line-height:1.6}.detail .detail-hint{font-size:.68rem;font-style:italic;margin-top:2rem}.disclaimer{color:var(--muted);font-size:.58rem;line-height:1.8;margin-top:3rem}@media(max-width:850px){.tree-layout{grid-template-columns:1fr}.detail{position:static;min-height:0}.heading{display:block}.heading>p{margin-top:2rem}}@media(max-width:560px){.page{padding:4rem 0 5rem}.toolbar{align-items:flex-start;flex-direction:column}.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.node{min-height:8rem}.filters{gap:.35rem}.filter{padding:.5rem .6rem;font-size:.55rem}.branch{padding:.8rem}.detail{padding:1.2rem}}
 @media(prefers-reduced-motion:reduce){.node{transition:none}}
 </style>
