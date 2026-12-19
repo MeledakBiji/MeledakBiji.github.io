@@ -1,49 +1,78 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a12"><meta name="description" content="BIJI MELEDAK — sebuah anomali digital. Masuk, ganggu realitas, temukan sesuatu.">
-<title>BIJI MELEDAK® — Digital Anomaly</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="Portfolio of a hybrid creative technologist exploring code, digital design, interaction, and cybersecurity.">
+  <title>Creative Technologist — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<canvas id="universe" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div>
-<div class="hud"><a class="sigil" href="#start" aria-label="Kembali ke awal">BM<span>®</span></a><span class="system-status"><i></i> REALITY STATUS: UNSTABLE</span><span id="clock">00:00:00</span></div>
-<main id="start">
-<section class="arrival">
-<div class="coordinates">SECTOR 00 // UNKNOWN SPACE<br>LATENCY: <span id="latency">--</span> MS</div>
-<div class="title-block"><p class="eyebrow">YOU WERE NOT SUPPOSED TO FIND THIS</p><h1>BIJI<br><span>MELEDAK</span><sup>®</sup></h1><p class="subtitle">A DIGITAL ANOMALY<br>BUILT FROM CURIOSITY & CHAOS.</p></div>
-<div class="core-wrap" id="coreWrap"><button class="core" id="core" aria-label="Sentuh inti anomali"><span class="core-eye"></span><span class="core-ring"></span><span class="core-label">TOUCH<br>THE VOID</span></button><span class="core-orbit orbit-a"></span><span class="core-orbit orbit-b"></span></div>
-<div class="arrival-bottom"><span>SCROLL IS OPTIONAL.<br>EXPLORATION IS NOT.</span><button class="enter-btn" id="enterBtn">BREACH THE SURFACE <b>↘</b></button><span class="scroll-hint">KEEP LOOKING ↓</span></div>
-<div class="side-code">01000010 01001101 / 0x00FF</div>
-</section>
-<section class="rift-zone" id="rift">
-<div class="rift-head"><p class="eyebrow">01 — THE BREACH</p><h2>REALITY IS<br><em>NEGOTIABLE.</em></h2><p>Ini bukan halaman. Ini permukaan yang bisa lu ganggu.</p></div>
-<div class="rift-stage" id="riftStage"><div class="rift-word" id="riftWord">NOTHING<br>IS FIXED<span>✳</span></div><div class="rift-cursor">MOVE YOUR POINTER / DISTURB THE FIELD</div><div class="rift-coordinates">X: <b id="posX">000</b><br>Y: <b id="posY">000</b></div></div>
-<div class="control-deck"><button data-action="invert">[01] INVERT THE WORLD</button><button data-action="shake">[02] CAUSE AN EARTHQUAKE</button><button data-action="scatter">[03] RELEASE THE PARTICLES</button><button data-action="reset">[00] RESTORE (MAYBE)</button></div>
-</section>
-<section class="objects-zone">
-<div class="objects-intro"><p class="eyebrow">02 — UNIDENTIFIED OBJECTS</p><h2>DO NOT<br>TRUST <em>SHAPES.</em></h2><p>Setiap objek punya sesuatu untuk disembunyikan. Klik. Jangan terlalu percaya.</p></div>
-<div class="object-field">
-<button class="object object-one" data-secret="Kamu menemukan sinyal pertama. Rasa penasaran adalah kuncinya." aria-label="Periksa objek merah"><span></span></button>
-<button class="object object-two" data-secret="Bentuk hanyalah cara realitas menyamar." aria-label="Periksa objek hijau"><span>?</span></button>
-<button class="object object-three" data-secret="Tidak semua yang terlihat rusak perlu diperbaiki." aria-label="Periksa objek biru"><span>✳</span></button>
-<div class="object-instruction">[ SELECT AN OBJECT ]</div>
-</div>
-<div class="discovery" id="discovery" aria-live="polite"><span>UNKNOWN SIGNAL</span><p>Belum ada objek yang diperiksa.</p></div>
-</section>
-<section class="core-zone">
-<div><p class="eyebrow">03 — THE CORE</p><h2>MAKE<br>IT <em>WEIRD.</em></h2><p>Ubah aturan. Lihat apa yang terjadi.</p></div>
-<div class="core-controls">
-<div class="control-card"><span>01 / COLOR FREQUENCY</span><div class="swatches"><button data-palette="acid" aria-label="Palet acid"></button><button data-palette="heat" aria-label="Palet heat"></button><button data-palette="ice" aria-label="Palet ice"></button><button data-palette="void" aria-label="Palet void"></button></div><small>CHANGE THE DIMENSION</small></div>
-<div class="control-card"><span>02 / CHAOS INDEX</span><div class="chaos-meter"><b id="chaosValue">07</b><input id="chaosRange" type="range" min="0" max="100" value="7" aria-label="Tingkat chaos"></div><small>HOW UNSTABLE IS YOUR WORLD?</small></div>
-<div class="control-card secret-card"><span>03 / CLASSIFIED</span><p id="secretHint">There is a door. It has no handle.</p><form id="secretForm"><label for="secretInput">ENTER ACCESS WORD</label><div><input id="secretInput" autocomplete="off" placeholder="••••••" maxlength="20"><button>↗</button></div></form><small id="secretFeedback">HINT: THE NAME OF THIS PLACE</small></div>
-</div>
-</section>
-<footer><a href="#start">BIJI MELEDAK®</a><span>YOU ARE THE ANOMALY.</span><button id="reboot">REBOOT THIS REALITY ↗</button></footer>
-</main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="flash" id="flash" aria-hidden="true"></div>
-</body></html>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Creative Technologist home"><span class="brand-mark">✳</span><span>CT<span class="muted">/</span>PORTFOLIO</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="availability" href="#contact"><span class="pulse"></span> OPEN TO IDEAS</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> HYBRID — CREATIVE TECHNOLOGIST</p>
+        <h1>Ideas into<br><em>experiences.</em><br><span class="outline">Code with purpose.</span></h1>
+        <p class="hero-intro">Exploring the space where technology, creativity, and security meet. I turn curiosity into digital experiments, thoughtful interfaces, and useful experiences.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#work">Explore selected work <span>↗</span></a><a class="text-link" href="#about">A little about me <span>↓</span></a></div>
+        <div class="hero-meta"><span>BASED IN INDONESIA</span><span>LEARNING BY MAKING</span><span>© <span id="year"></span></span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract generative creative technology artwork">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
+        <div class="art-core"><span>MAKE<br>IT<br><b>MATTER.</b></span></div>
+        <div class="art-cross cross-a">+</div><div class="art-cross cross-b">+</div><div class="art-dot dot-a"></div><div class="art-dot dot-b"></div>
+        <div class="art-label label-top">FIG. 001 / CREATIVE SYSTEMS</div><div class="art-label label-bottom">IMAGINE · BUILD · REFINE</div>
+        <svg class="art-curve" viewBox="0 0 500 500" fill="none" aria-hidden="true"><path d="M30 390C120 40 350 30 470 250S310 480 170 330 190 80 390 110" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 7"/></svg>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="ticker" aria-label="Areas of interest"><div class="ticker-track"><span>CREATIVE CODE ✳</span><span>DIGITAL DESIGN ✳</span><span>INTERACTION ✳</span><span>CYBERSECURITY ✳</span><span>EXPERIMENTATION ✳</span><span>CREATIVE CODE ✳</span><span>DIGITAL DESIGN ✳</span><span>INTERACTION ✳</span><span>CYBERSECURITY ✳</span><span>EXPERIMENTATION ✳</span></div></section>
+
+    <section class="section-wrap about section-pad" id="about">
+      <div class="section-index">01 / ABOUT</div>
+      <div class="about-grid"><h2>Not just how it works.<br><span class="accent">What it can become.</span></h2><div class="about-copy"><p class="large-copy">I’m a curious maker at the intersection of creative technology and digital problem-solving.</p><p>I enjoy exploring how code can become an expressive tool: shaping interfaces, building interactions, testing ideas, and understanding the systems behind them. Cybersecurity adds another lens — making digital experiences not only engaging, but more thoughtful and responsible.</p><a class="under-link" href="#approach">How I think & work <span>↗</span></a></div></div>
+    </section>
+
+    <section class="section-wrap focus section-pad" id="approach">
+      <div class="section-heading"><div class="section-index">02 / AREAS OF EXPLORATION</div><p>Three connected ways of looking at the digital world.</p></div>
+      <div class="focus-grid">
+        <article class="focus-card"><div class="focus-top"><span>01</span><span class="focus-symbol">⌘</span></div><h3>Creative<br>Development</h3><p>Interactive web experiences, front-end experiments, prototypes, and playful digital systems.</p><div class="tags"><span>WEB</span><span>INTERACTION</span><span>PROTOTYPING</span></div></article>
+        <article class="focus-card featured"><div class="focus-top"><span>02</span><span class="focus-symbol">◎</span></div><h3>Digital<br>Design</h3><p>Visual direction, interface systems, motion, and the small details that make an experience feel alive.</p><div class="tags"><span>UI</span><span>VISUAL SYSTEMS</span><span>MOTION</span></div></article>
+        <article class="focus-card"><div class="focus-top"><span>03</span><span class="focus-symbol">⌁</span></div><h3>Cyber<br>Security</h3><p>Learning how systems behave, exploring networks, and practicing responsible defensive security.</p><div class="tags"><span>LINUX</span><span>NETWORKS</span><span>DEFENSE</span></div></article>
+      </div>
+    </section>
+
+    <section class="work section-pad" id="work"><div class="section-wrap">
+      <div class="section-heading work-heading"><div><div class="section-index">03 / SELECTED WORK</div><h2>Curiosity, made<br><span class="accent">tangible.</span></h2></div><p>A growing collection of experiments and projects. More work will appear here as ideas become real things.</p></div>
+      <div class="work-list">
+        <article class="work-item"><div class="work-visual visual-one"><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i><span>INTERACTION.STUDIO</span></div><div class="window-content"><b>PLAY<br>WITH<br><em>IDEAS.</em></b><span class="visual-circle">↗</span><div class="visual-lines"></div></div></div></div><div class="work-info"><div class="work-number">EXPERIMENT / 001</div><h3>Interactive Web Experiments</h3><p>Small explorations in motion, interaction, and creative front-end development.</p><div class="work-bottom"><span>CREATIVE DEVELOPMENT</span><span class="work-arrow">↗</span></div></div></article>
+        <article class="work-item"><div class="work-visual visual-two"><div class="poster-type">FORM<br><span>FOLLOWS</span><br>FEELING<span class="poster-star">✳</span></div><div class="poster-caption">A STUDY IN VISUAL SYSTEMS — 002</div></div><div class="work-info"><div class="work-number">EXPERIMENT / 002</div><h3>Interface & Visual Systems</h3><p>Studies of typography, layout, color, and the visual language of digital products.</p><div class="work-bottom"><span>DIGITAL DESIGN</span><span class="work-arrow">↗</span></div></div></article>
+        <article class="work-item"><div class="work-visual visual-three"><div class="terminal"><div class="terminal-head"><span>● ● ●</span><span>LAB_NOTES — LOCAL</span></div><p><i>$</i> whoami</p><strong>curious_builder</strong><p><i>$</i> focus --areas</p><strong>systems / networks / defense</strong><p><i>$</i> status</p><strong class="terminal-status">learning_in_progress<span>_</span></strong></div></div><div class="work-info"><div class="work-number">LAB / 003</div><h3>Security Learning Lab</h3><p>Notes and legal practice from an ongoing journey through Linux, networking, and defensive security.</p><div class="work-bottom"><span>CYBERSECURITY</span><span class="work-arrow">↗</span></div></div></article>
+      </div>
+      <p class="work-note"><span>↳</span> These are project directions and placeholders for work in progress — not claims of completed client projects.</p>
+    </div></section>
+
+    <section class="section-wrap principles section-pad"><div class="section-index">04 / THE PROCESS</div><div class="principles-grid"><h2>Make room<br>for <span class="accent">wonder.</span></h2><div class="principle-list"><div><span>01</span><h3>Observe</h3><p>Start with questions. Look closer at the problem, the people, and the context.</p></div><div><span>02</span><h3>Experiment</h3><p>Build small, test ideas early, and stay open to unexpected directions.</p></div><div><span>03</span><h3>Refine</h3><p>Keep what works. Improve clarity, usability, accessibility, and responsibility.</p></div></div></div></section>
+
+    <section class="contact section-pad" id="contact"><div class="section-wrap contact-inner"><div class="section-index">05 / START A CONVERSATION</div><p class="contact-kicker">HAVE AN IDEA?</p><h2>Let's make<br><em>something</em><br>interesting.</h2><p class="contact-copy">Open to conversations about creative technology, web experiments, design, and responsible cybersecurity.</p><a class="button button-primary contact-button" href="mailto:hello@example.com">Say hello <span>↗</span></a><p class="contact-placeholder">Replace this placeholder email with your preferred contact address.</p></div><div class="contact-orbit" aria-hidden="true">✳</div></section>
+  </main>
+
+  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">✳</span><span>CT<span class="muted">/</span>PORTFOLIO</span></a><span>MADE AT THE INTERSECTION.</span><a href="#home">BACK TO TOP ↑</a></footer>
+</body>
+</html>

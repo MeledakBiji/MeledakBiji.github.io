@@ -1,15 +1,33 @@
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const canvas=$('#universe'),ctx=canvas.getContext('2d');let w=0,h=0,particles=[],pointer={x:-999,y:-999},chaos=7,scatter=false;
-function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;particles=Array.from({length:Math.min(150,Math.floor(w*h/9000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.7+.3,a:Math.random()*.7+.15}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const p of particles){let dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy)||1;if(d<140){let force=(140-d)/140*(chaos/100+0.25);p.vx+=(dx/d)*force*.08;p.vy+=(dy/d)*force*.08}p.x+=p.vx;p.y+=p.vy;p.vx*=.992;p.vy*=.992;if(scatter){p.vx+=(Math.random()-.5)*.08;p.vy+=(Math.random()-.5)*.08}if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(190,205,255,'+p.a+')';ctx.fill()}requestAnimationFrame(draw)}
-resize();addEventListener('resize',resize);addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;$('#posX').textContent=String(Math.round(e.clientX)).padStart(3,'0');$('#posY').textContent=String(Math.round(e.clientY)).padStart(3,'0');const stage=$('#riftStage'),rect=stage.getBoundingClientRect();if(e.clientY>rect.top&&e.clientY<rect.bottom){const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;$('#riftWord').style.transform='translate('+x*25+'px,'+y*20+'px) rotate('+x*4+'deg)'}});draw();
-const clock=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB');clock();setInterval(clock,1000);$('#latency').textContent=Math.floor(12+Math.random()*38);
-function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400)}
-function flash(){const f=$('#flash');f.classList.remove('fire');void f.offsetWidth;f.classList.add('fire')}
-$('#core').addEventListener('click',()=>{$('#coreWrap').classList.toggle('awake');flash();toast('THE VOID NOTICED YOU.')});
-$('#enterBtn').addEventListener('click',()=>$('#rift').scrollIntoView({behavior:'smooth'}));
-$$('[data-action]').forEach(btn=>btn.addEventListener('click',()=>{const action=btn.dataset.action,stage=$('#riftStage');if(action==='invert'){document.body.classList.toggle('inverted');toast('POLARITY SHIFTED.')}if(action==='shake'){stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');flash();toast('REALITY BUFFER OVERFLOW.')}if(action==='scatter'){scatter=!scatter;toast(scatter?'PARTICLES RELEASED.':'PARTICLES CONTAINED.')}if(action==='reset'){document.body.classList.remove('inverted');scatter=false;chaos=7;$('#chaosRange').value=7;$('#chaosValue').textContent='07';$('#riftWord').style.transform='';toast('A VERSION OF NORMAL HAS RETURNED.')}}));
-const secrets=$$('.object');secrets.forEach((obj,i)=>obj.addEventListener('click',()=>{obj.animate([{scale:1,rotate:'0deg'},{scale:1.35,rotate:(i%2?'18deg':'-18deg')},{scale:1,rotate:'0deg'}],{duration:500,easing:'ease-out'});$('#discovery').querySelector('span').textContent='SIGNAL DECODED / 0'+(i+1);$('#discovery').querySelector('p').textContent=obj.dataset.secret;toast('NEW FRAGMENT DISCOVERED.')})); 
-$$('[data-palette]').forEach(btn=>btn.addEventListener('click',()=>{const palettes={acid:['#c8ff37','#ff4b35'],heat:['#ff9b54','#ff315a'],ice:['#71a7ff','#bd9cff'],void:['#a18cff','#62f5dc']};const [accent,hot]=palettes[btn.dataset.palette];document.documentElement.style.setProperty('--acid',accent);document.documentElement.style.setProperty('--hot',hot);toast('DIMENSION RECOLORED.')}));$('#chaosRange').addEventListener('input',e=>{chaos=Number(e.target.value);$('#chaosValue').textContent=String(chaos).padStart(2,'0')});
-$('#secretForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#secretInput').value.trim().toLowerCase();if(value==='biji'||value==='meledak'||value==='biji meledak'){flash();$('#secretHint').textContent='THE DOOR WAS NEVER LOCKED.';$('#secretFeedback').textContent='ACCESS GRANTED / WELCOME TO THE UNKNOWN';toast('HIDDEN LAYER UNLOCKED.')}else{$('#secretFeedback').textContent='ACCESS DENIED / TRY ANOTHER FREQUENCY';toast('NOPE. KEEP EXPLORING.')}});
-$('#reboot').addEventListener('click',()=>{flash();document.body.classList.remove('inverted');scatter=false;chaos=7;$('#chaosRange').value=7;$('#chaosValue').textContent='07';document.documentElement.style.setProperty('--acid','#c8ff37');document.documentElement.style.setProperty('--hot','#ff4b35');$('#secretHint').textContent='There is a door. It has no handle.';$('#secretFeedback').textContent='HINT: THE NAME OF THIS PLACE';$('#secretInput').value='';toast('REALITY REBOOTED. MEMORY NOT GUARANTEED.');scrollTo({top:0,behavior:'smooth'})});
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+if (menuButton && nav) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }));
+}
+
+const revealTargets = document.querySelectorAll(".focus-card, .work-item, .principle-list > div, .about-grid");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(target => {
+    target.classList.add("reveal");
+    observer.observe(target);
+  });
+} else {
+  revealTargets.forEach(target => target.classList.add("is-visible"));
+}

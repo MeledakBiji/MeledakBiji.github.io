@@ -1,32 +1,23 @@
-# BIJI MELEDAK V2
+# Creative Technologist Portfolio
 
-Starter foundation for the BIJI MELEDAK portfolio + creative laboratory.
+A responsive, single-page portfolio for a hybrid creative technologist exploring creative development, digital design, and cybersecurity.
 
-## Requirements
-- Node.js LTS
-- npm
+## Stack
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Google Fonts (Space Grotesk, DM Sans, DM Mono)
 
 ## Run locally
-```bash
-npm install
-npm run dev
-```
+Open `index.html` in a browser, or serve this folder with any static web server.
 
-## Build and preview
-```bash
-npm run build
-npm run preview
-```
+## Deploy with GitHub Pages
+This repository is configured for a root-level static site. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 
-## GitHub Pages
-This starter is intended for GitHub Pages. Configure `site` and `base` in `astro.config.mjs` before deployment.
+## Before publishing
+- Replace the placeholder email `hello@example.com` in `index.html` with a contact address you want to share publicly.
+- Replace the example work cards with real projects as they are completed. They are clearly labeled as experiments/placeholders for now.
+- Add real profile links only when you are ready to share them.
 
-## Structure
-- `src/pages/` — routes
-- `src/layouts/` — shared layouts
-- `src/components/` — reusable UI
-- `src/features/` — interactive features
-- `src/data/` — portfolio content
-- `src/styles/` — design tokens and global styles
-
-This foundation lives on the `v2-foundation` branch. The production `main` branch is untouched.
+## License
+Personal portfolio starter. Add a license if you intend to distribute or reuse this project.
