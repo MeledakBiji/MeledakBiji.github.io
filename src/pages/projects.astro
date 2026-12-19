@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<BaseLayout title="Projects — BIJI MELEDAK®">
+  <SiteHeader />
+  <main class="page">
+    <p class="eyebrow">ARCHIVE / SELECTED WORK & EXPERIMENTS</p>
+    <div class="heading-row"><h1>Made to<br /><span>explore.</span></h1><p class="lede">A living archive. Some things are in progress; others are experiments that help shape what comes next.</p></div>
+    <div class="filters" aria-label="Project categories"><span class="active">ALL WORK</span><span>WEB</span><span>LEARNING</span><span>EXPERIMENTS</span></div>
+    <section class="cards">
+      <article class="card">
+        <div class="visual v1"><span class="visual-code">BM / V2</span><span class="visual-type">PORTFOLIO<br />SYSTEM</span><span class="visual-orbit"></span></div>
+        <div class="meta"><span>01 — WEB / DESIGN</span><span>IN DEVELOPMENT</span></div>
+        <h2>BIJI MELEDAK V2</h2>
+        <p>A rebuild of the personal portfolio into a hybrid creative lab: a home for projects, learning notes, and interactive experiments.</p>
+        <span class="tag">ASTRO · RESPONSIVE · CREATIVE DIRECTION</span>
+      </article>
+      <article class="card">
+        <div class="visual v2"><span class="tree-symbol">✳</span><span class="visual-type">LEARN<br />BY BUILDING</span></div>
+        <div class="meta"><span>02 — LEARNING / LAB</span><span>PLANNED</span></div>
+        <h2>INTERACTIVE SKILL TREE</h2>
+        <p>A visual map for learning paths, skills, and milestones. The next step is to bring the experience into the V2 creative lab.</p>
+        <span class="tag">INTERACTION · LEARNING · EXPLORATION</span>
+      </article>
+      <article class="card card-wide">
+        <div class="visual v3"><span class="terminal-mark">&gt;_</span><span class="visual-type">OBSERVE<br />UNDERSTAND<br />DOCUMENT</span></div>
+        <div class="meta"><span>03 — PERSONAL DEVELOPMENT</span><span>ONGOING</span></div>
+        <h2>CYBERSECURITY LEARNING LOG</h2>
+        <p>A step-by-step learning journey through Linux fundamentals, networking, and defensive security concepts, with an emphasis on legal practice and safe lab environments.</p>
+        <span class="tag">LINUX · NETWORKING · DEFENSIVE SECURITY</span>
+      </article>
+    </section>
+    <p class="footnote">STATUS LABELS ARE INTENTIONAL: THIS ARCHIVE DISTINGUISHES BUILT WORK FROM PLANNED AND ONGOING LEARNING.</p>
+    <a class="back-link" href="/#lab">BACK TO THE CREATIVE LAB <span>↗</span></a>
+  </main>
+</BaseLayout>
+<style>
+.page{padding:5rem 0 7rem}.eyebrow,.meta,.tag,.footnote,.filters{font:600 .66rem var(--font-mono);letter-spacing:.1em}.eyebrow{color:var(--acid)}.heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin:3rem 0 4rem}h1{font-size:clamp(4.5rem,13vw,11rem);line-height:.78;letter-spacing:-.1em;margin:0}h1 span{color:var(--acid)}.lede{max-width:22rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.filters{display:flex;gap:1.8rem;flex-wrap:wrap;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted)}.filters .active{color:var(--acid)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:4rem 1.5rem;margin:3rem 0}.card-wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;column-gap:2rem;align-items:start}.visual{min-height:22rem;position:relative;overflow:hidden;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between}.v1{background:var(--acid);color:var(--bg)}.v2{background:var(--blue);color:white}.v3{background:#24242d;color:var(--acid);min-height:25rem;grid-row:span 5}.visual-code{font-size:clamp(4rem,8vw,7rem);font-weight:950;letter-spacing:-.1em}.visual-type{font:700 .7rem/1.4 var(--font-mono);letter-spacing:.1em;z-index:1}.visual-orbit{position:absolute;width:17rem;height:17rem;border:2rem solid var(--bg);border-radius:50%;right:-3rem;bottom:-7rem}.tree-symbol{font-size:12rem;line-height:1}.terminal-mark{font:900 8rem var(--font-mono)}.meta{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);margin:1rem 0;flex-wrap:wrap}.card h2{font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.06em;margin:.8rem 0}.card p{color:var(--muted);line-height:1.75;max-width:38rem}.tag{display:inline-block;color:var(--acid);font-size:.58rem;margin-top:.8rem}.footnote{color:var(--muted);font-size:.6rem;line-height:1.7;margin:4rem 0}.back-link{display:flex;justify-content:space-between;border-bottom:1px solid var(--acid);padding:1rem 0;font:600 .7rem var(--font-mono);letter-spacing:.1em}.back-link span{color:var(--acid)}@media(max-width:700px){.page{padding:4rem 0 5rem}.heading-row{display:block;margin:2.5rem 0 3rem}.lede{margin-top:2rem}.filters{gap:1rem;font-size:.58rem}.cards{grid-template-columns:1fr;gap:3rem}.card-wide{grid-column:auto;display:block}.visual,.v3{min-height:18rem}.terminal-mark{font-size:6rem}}
+</style>
