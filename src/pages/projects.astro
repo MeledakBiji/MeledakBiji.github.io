@@ -15,6 +15,7 @@ import SiteHeader from '../components/SiteHeader.astro';
         <h2>BIJI MELEDAK V2</h2>
         <p>A rebuild of the personal portfolio into a hybrid creative lab: a home for projects, learning notes, and interactive experiments.</p>
         <span class="tag">ASTRO · RESPONSIVE · CREATIVE DIRECTION</span>
+        <button class="detail-trigger" type="button" data-title="BIJI MELEDAK V2" data-type="WEB / CREATIVE SYSTEM" data-status="IN DEVELOPMENT" data-description="A rebuild of the personal portfolio into a hybrid creative lab. The goal is to bring projects, learning notes, and interactive experiments into one coherent digital space." data-stack="Astro 5 · TypeScript · CSS · GitHub Pages" data-next="Complete the interactive features, test responsive behavior, and prepare a preview for review.">OPEN PROJECT FILE <span>↗</span></button>
       </article>
       <article class="card" data-category="learning experiments">
         <div class="visual v2"><span class="tree-symbol">✳</span><span class="visual-type">LEARN<br />BY BUILDING</span></div>
@@ -22,6 +23,7 @@ import SiteHeader from '../components/SiteHeader.astro';
         <h2>INTERACTIVE SKILL TREE</h2>
         <p>A visual map for learning paths, skills, and milestones, now available as an interactive part of the V2 creative lab.</p>
         <span class="tag">INTERACTION · LEARNING · EXPLORATION</span>
+        <button class="detail-trigger" type="button" data-title="INTERACTIVE SKILL TREE" data-type="LEARNING / INTERACTIVE MAP" data-status="BUILT — ITERATING" data-description="A visual learning map for Linux, networking, and defensive security. Select nodes, search topics, and track completed learning milestones in the browser." data-stack="Astro · TypeScript · Browser local storage" data-next="Connect milestones to real learning notes and project evidence as the learning path progresses.">OPEN PROJECT FILE <span>↗</span></button>
       </article>
       <article class="card card-wide" data-category="learning">
         <div class="visual v3"><span class="terminal-mark">&gt;_</span><span class="visual-type">OBSERVE<br />UNDERSTAND<br />DOCUMENT</span></div>
@@ -29,8 +31,21 @@ import SiteHeader from '../components/SiteHeader.astro';
         <h2>CYBERSECURITY LEARNING LOG</h2>
         <p>A step-by-step learning journey through Linux fundamentals, networking, and defensive security concepts, with an emphasis on legal practice and safe lab environments.</p>
         <span class="tag">LINUX · NETWORKING · DEFENSIVE SECURITY</span>
+        <button class="detail-trigger" type="button" data-title="CYBERSECURITY LEARNING LOG" data-type="PERSONAL DEVELOPMENT / LEARNING" data-status="ONGOING" data-description="A step-by-step learning journey through Linux fundamentals, networking, and defensive security concepts, emphasizing legal practice and safe lab environments." data-stack="Linux · Wireshark · Documentation · Defensive security" data-next="Continue documenting practical exercises, reflections, and verified learning milestones.">OPEN PROJECT FILE <span>↗</span></button>
       </article>
     </section>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top"><span>PROJECT FILE / BIJI MELEDAK®</span><button type="button" id="dialog-close" aria-label="Close project details">CLOSE ×</button></div>
+      <p class="dialog-type" id="dialog-type"></p>
+      <h2 id="dialog-title">Project title</h2>
+      <span class="dialog-status" id="dialog-status"></span>
+      <p class="dialog-description" id="dialog-description"></p>
+      <div class="dialog-data"><span>TOOLS / STACK</span><p id="dialog-stack"></p></div>
+      <div class="dialog-data"><span>NEXT ITERATION</span><p id="dialog-next"></p></div>
+      <p class="dialog-foot">AN OPEN PROCESS — NOT A FINISHED CLAIM.</p>
+    </dialog>
+
     <p class="footnote" id="filter-status" aria-live="polite">Showing all 3 projects.</p>
     <p class="footnote">STATUS LABELS ARE INTENTIONAL: THIS ARCHIVE DISTINGUISHES BUILT WORK FROM PLANNED AND ONGOING LEARNING.</p>
     <a class="back-link" href="/#lab">BACK TO THE CREATIVE LAB <span>↗</span></a>
@@ -40,6 +55,29 @@ import SiteHeader from '../components/SiteHeader.astro';
   const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
   const projectCards = [...document.querySelectorAll<HTMLElement>('.card[data-category]')];
   const filterStatus = document.querySelector<HTMLElement>('#filter-status');
+  const projectDialog = document.querySelector<HTMLDialogElement>('#project-dialog');
+  const closeDialog = document.querySelector<HTMLButtonElement>('#dialog-close');
+  const fields = {
+    title: document.querySelector<HTMLElement>('#dialog-title'),
+    type: document.querySelector<HTMLElement>('#dialog-type'),
+    status: document.querySelector<HTMLElement>('#dialog-status'),
+    description: document.querySelector<HTMLElement>('#dialog-description'),
+    stack: document.querySelector<HTMLElement>('#dialog-stack'),
+    next: document.querySelector<HTMLElement>('#dialog-next')
+  };
+  document.querySelectorAll<HTMLButtonElement>('.detail-trigger').forEach(button => button.addEventListener('click', () => {
+    fields.title!.textContent = button.dataset.title ?? '';
+    fields.type!.textContent = button.dataset.type ?? '';
+    fields.status!.textContent = button.dataset.status ?? '';
+    fields.description!.textContent = button.dataset.description ?? '';
+    fields.stack!.textContent = button.dataset.stack ?? '';
+    fields.next!.textContent = button.dataset.next ?? '';
+    projectDialog?.showModal();
+  }));
+  closeDialog?.addEventListener('click', () => projectDialog?.close());
+  projectDialog?.addEventListener('click', event => {
+    if (event.target === projectDialog) projectDialog.close();
+  });
   filterButtons.forEach(button => button.addEventListener('click', () => {
     const filter = button.dataset.filter ?? 'all';
     filterButtons.forEach(item => {
@@ -58,5 +96,6 @@ import SiteHeader from '../components/SiteHeader.astro';
   }));
 </script>
 <style>
+.detail-trigger{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:1.2rem;padding:.9rem 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font:700 .62rem var(--font-mono);letter-spacing:.1em;text-align:left;cursor:pointer}.detail-trigger span{color:var(--acid);font-size:1rem}.detail-trigger:hover{color:var(--acid)}.project-dialog{width:min(42rem,calc(100% - 2rem));max-width:none;max-height:85vh;overflow:auto;margin:auto;padding:clamp(1.2rem,4vw,2rem);border:1px solid var(--acid);background:#15151b;color:var(--text);box-shadow:0 2rem 8rem rgba(0,0,0,.55)}.project-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}.dialog-top{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font:600 .58rem var(--font-mono);letter-spacing:.1em}.dialog-top button{border:1px solid var(--line);background:transparent;color:var(--text);padding:.45rem .6rem;font:inherit;cursor:pointer}.dialog-type{margin:3rem 0 1rem;color:var(--acid);font:600 .62rem var(--font-mono);letter-spacing:.1em}.project-dialog h2{font-size:clamp(2rem,7vw,4rem);line-height:.9;letter-spacing:-.08em;margin:0 0 1rem}.dialog-status{display:inline-block;padding:.45rem .6rem;border:1px solid var(--line);color:var(--acid);font:600 .58rem var(--font-mono)}.dialog-description{color:var(--muted);font-size:1rem;line-height:1.8;margin:2rem 0}.dialog-data{border-top:1px solid var(--line);padding:1rem 0}.dialog-data span,.dialog-foot{color:var(--acid);font:600 .58rem var(--font-mono);letter-spacing:.1em}.dialog-data p{color:var(--text);line-height:1.7;margin:.6rem 0 0}.dialog-foot{color:var(--muted);margin-top:2rem}
 .page{padding:5rem 0 7rem}.eyebrow,.meta,.tag,.footnote,.filters{font:600 .66rem var(--font-mono);letter-spacing:.1em}.eyebrow{color:var(--acid)}.heading-row{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin:3rem 0 4rem}h1{font-size:clamp(4.5rem,13vw,11rem);line-height:.78;letter-spacing:-.1em;margin:0}h1 span{color:var(--acid)}.lede{max-width:22rem;color:var(--muted);line-height:1.8;margin:0 0 .5rem}.filters{display:flex;gap:1.8rem;flex-wrap:wrap;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted)}.filters .active{color:var(--acid)}.filter{border:0;background:transparent;color:var(--muted);padding:0;font:inherit;letter-spacing:inherit;cursor:pointer}.filter:hover,.filter.active{color:var(--acid)}.card[hidden]{display:none}.cards{display:grid;grid-template-columns:1fr 1fr;gap:4rem 1.5rem;margin:3rem 0}.card-wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;column-gap:2rem;align-items:start}.visual{min-height:22rem;position:relative;overflow:hidden;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between}.v1{background:var(--acid);color:var(--bg)}.v2{background:var(--blue);color:white}.v3{background:#24242d;color:var(--acid);min-height:25rem}.visual-code{font-size:clamp(4rem,8vw,7rem);font-weight:950;letter-spacing:-.1em}.visual-type{font:700 .7rem/1.4 var(--font-mono);letter-spacing:.1em;z-index:1}.visual-orbit{position:absolute;width:17rem;height:17rem;border:2rem solid var(--bg);border-radius:50%;right:-3rem;bottom:-7rem}.tree-symbol{font-size:12rem;line-height:1}.terminal-mark{font:900 8rem var(--font-mono)}.meta{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);margin:1rem 0;flex-wrap:wrap}.card h2{font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.06em;margin:.8rem 0}.card p{color:var(--muted);line-height:1.75;max-width:38rem}.tag{display:inline-block;color:var(--acid);font-size:.58rem;margin-top:.8rem}.footnote{color:var(--muted);font-size:.6rem;line-height:1.7;margin:4rem 0}.back-link{display:flex;justify-content:space-between;border-bottom:1px solid var(--acid);padding:1rem 0;font:600 .7rem var(--font-mono);letter-spacing:.1em}.back-link span{color:var(--acid)}@media(max-width:700px){.page{padding:4rem 0 5rem}.heading-row{display:block;margin:2.5rem 0 3rem}.lede{margin-top:2rem}.filters{gap:1rem;font-size:.58rem}.cards{grid-template-columns:1fr;gap:3rem}.card-wide{grid-column:auto;display:block}.visual,.v3{min-height:18rem}.terminal-mark{font-size:6rem}}
 </style>
