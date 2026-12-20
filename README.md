@@ -1,11 +1,12 @@
-# Developer Portfolio
+# BIJI MELEDAK — Developer Portfolio
 
 A professional, experimental developer portfolio built with React, TypeScript, Vite, and Tailwind CSS.
 
-## Direction
+## Identity
 
-**Creative direction:** Controlled Chaos  
-**Principle:** memorable visuals, useful interaction, and maintainable engineering.
+**Brand:** BIJI MELEDAK  
+**Tagline:** BUILD BEYOND THE EXPECTED.  
+**Creative direction:** Controlled Chaos — order meets experimentation.
 
 ## Requirements
 
@@ -29,7 +30,7 @@ npm run preview
 
 ## Deployment
 
-The site is designed for the user-site domain:
+The site is designed for:
 
 `https://meledakbiji.github.io/`
 
@@ -37,7 +38,7 @@ Vite is configured with `base: '/'`. GitHub Pages should use **GitHub Actions** 
 
 ## Content placeholders
 
-Replace the temporary brand, biography, project entries, contact address, and social links before launch. Do not present placeholder projects or claims as real work.
+Biography, project entries, contact address, and social links are temporary. Replace them with verified details before launch; do not present placeholder projects or claims as real work.
 
 ## Project structure
 
